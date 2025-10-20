@@ -8,9 +8,9 @@ import { Check, Upload, Settings, FileText, BarChart2, Zap } from 'lucide-react'
 
 export default function LandingPage() {
   return (
-    <div className="bg-[#0A0F1E] text-white font-body">
+    <div className="bg-[#1a0000] text-white font-body">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-[#0A0F1E]/80 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 bg-[#1a0000]/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-2">
@@ -37,7 +37,7 @@ export default function LandingPage() {
       <main>
         {/* Hero Section */}
         <section className="relative py-20 md:py-32 text-center bg-cover bg-center" style={{backgroundImage: "url('https://picsum.photos/seed/book/1200/800')"}}>
-          <div className="absolute inset-0 bg-[#0A0F1E]/70"></div>
+          <div className="absolute inset-0 bg-[#1a0000]/70"></div>
           <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
               <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter">
@@ -66,16 +66,16 @@ export default function LandingPage() {
         </section>
 
         {/* Features Section */}
-        <section id="features" className="py-20 md:py-28 bg-[#0F172A]">
+        <section id="features" className="py-20 md:py-28 bg-[#1f1013]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl md:text-4xl font-bold font-headline">Everything You Need to Excel</h2>
             <p className="mt-4 max-w-2xl mx-auto text-gray-400">
               Practice with real-world content, get intelligent feedback, and track your journey to your target band score.
             </p>
             <div className="grid md:grid-cols-3 gap-8 mt-12 text-left">
-              <Card className="bg-[#1E293B]/50 border border-blue-900/50">
+              <Card className="bg-[#2a1a1d]/50 border border-red-900/50">
                 <CardHeader>
-                  <div className="bg-blue-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                  <div className="bg-red-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
                     <FileText className="w-6 h-6 text-primary" />
                   </div>
                   <CardTitle className="text-xl font-semibold font-headline">Multi-Source Content</CardTitle>
@@ -84,9 +84,9 @@ export default function LandingPage() {
                   <p className="text-gray-400">Upload PDFs, DOCX files, paste URLs, or raw text. We handle all formats seamlessly.</p>
                 </CardContent>
               </Card>
-              <Card className="bg-[#1E293B]/50 border border-blue-900/50">
+              <Card className="bg-[#2a1a1d]/50 border border-red-900/50">
                 <CardHeader>
-                  <div className="bg-blue-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                  <div className="bg-red-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
                     <Zap className="w-6 h-6 text-primary" />
                   </div>
                   <CardTitle className="text-xl font-semibold font-headline">AI-Powered Generation</CardTitle>
@@ -95,9 +95,9 @@ export default function LandingPage() {
                   <p className="text-gray-400">Advanced AI creates authentic IELTS questions with answer citations directly from your content.</p>
                 </CardContent>
               </Card>
-              <Card className="bg-[#1E293B]/50 border border-blue-900/50">
+              <Card className="bg-[#2a1a1d]/50 border border-red-900/50">
                 <CardHeader>
-                   <div className="bg-blue-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                   <div className="bg-red-900/30 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
                     <BarChart2 className="w-6 h-6 text-primary" />
                   </div>
                   <CardTitle className="text-xl font-semibold font-headline">Instant Scoring & Analytics</CardTitle>
@@ -118,10 +118,10 @@ export default function LandingPage() {
               Three simple steps to create personalized IELTS Reading practice.
             </p>
             <div className="grid md:grid-cols-3 gap-8 mt-16 relative">
-               <div className="absolute top-1/2 left-0 w-full h-px bg-blue-900/50 -translate-y-1/2 hidden md:block"></div>
+               <div className="absolute top-1/2 left-0 w-full h-px bg-red-900/50 -translate-y-1/2 hidden md:block"></div>
                <div className="absolute top-1/2 left-0 w-full h-full -translate-y-1/2 flex justify-around items-center hidden md:flex">
-                  <div className="w-1/3 border-t-2 border-dashed border-blue-900/50"></div>
-                   <div className="w-1/3 border-t-2 border-dashed border-blue-900/50"></div>
+                  <div className="w-1/3 border-t-2 border-dashed border-red-900/50"></div>
+                   <div className="w-1/3 border-t-2 border-dashed border-red-900/50"></div>
                </div>
 
               <div className="relative z-10 flex flex-col items-center">
@@ -150,14 +150,14 @@ export default function LandingPage() {
         </section>
 
         {/* Testimonials Section */}
-        <section id="testimonials" className="py-20 md:py-28 bg-[#0F172A]">
+        <section id="testimonials" className="py-20 md:py-28 bg-[#1f1013]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl md:text-4xl font-bold font-headline">What Our Users Say</h2>
             <p className="mt-4 max-w-2xl mx-auto text-gray-400">
               Hear directly from professionals who are mastering IELTS Reading with our platform.
             </p>
             <div className="grid md:grid-cols-3 gap-8 mt-12 text-left">
-              <Card className="bg-[#1E293B]/50 border border-blue-900/50 p-6">
+              <Card className="bg-[#2a1a1d]/50 border border-red-900/50 p-6">
                 <div className="flex items-center gap-4 mb-4">
                   <Image src="https://picsum.photos/seed/ethan/48/48" alt="Ethan Bennett" width={48} height={48} className="rounded-full" data-ai-hint="person face"/>
                   <div>
@@ -168,7 +168,7 @@ export default function LandingPage() {
                 <p className="text-gray-300">"I was struggling with IELTS Reading until I found this tool. The instant feedback and progress tracking have helped me identify my weaknesses and improve my score significantly. Thank you!"</p>
                 <div className="flex mt-4 text-yellow-400">★★★★★</div>
               </Card>
-              <Card className="bg-[#1E293B]/50 border border-blue-900/50 p-6">
+              <Card className="bg-[#2a1a1d]/50 border border-red-900/50 p-6">
                 <div className="flex items-center gap-4 mb-4">
                   <Image src="https://picsum.photos/seed/olivia/48/48" alt="Olivia Hayes" width={48} height={48} className="rounded-full" data-ai-hint="person face"/>
                   <div>
@@ -179,7 +179,7 @@ export default function LandingPage() {
                 <p className="text-gray-300">"The accuracy of the question generation is impressive. It's like having a personal IELTS tutor. I've seen a noticeable improvement in my reading skills since using this tool."</p>
                  <div className="flex mt-4 text-yellow-400">★★★★★</div>
               </Card>
-              <Card className="bg-[#1E293B]/50 border border-blue-900/50 p-6">
+              <Card className="bg-[#2a1a1d]/50 border border-red-900/50 p-6">
                  <div className="flex items-center gap-4 mb-4">
                   <Image src="https://picsum.photos/seed/sophia/48/48" alt="Sophia Carter" width={48} height={48} className="rounded-full" data-ai-hint="person face"/>
                   <div>
@@ -200,7 +200,7 @@ export default function LandingPage() {
             <h2 className="text-3xl md:text-4xl font-bold font-headline">Simple, Transparent Pricing</h2>
             <p className="mt-4 max-w-2xl mx-auto text-gray-400">Choose the plan that fits your preparation needs.</p>
             <div className="grid lg:grid-cols-3 gap-8 mt-12 max-w-4xl mx-auto">
-              <Card className="bg-[#1E293B]/50 border border-blue-900/50 p-8 text-left flex flex-col">
+              <Card className="bg-[#2a1a1d]/50 border border-red-900/50 p-8 text-left flex flex-col">
                 <h3 className="text-2xl font-bold font-headline">Free</h3>
                 <p className="text-gray-400">Perfect for getting started</p>
                 <p className="text-5xl font-bold mt-4">$0</p>
@@ -213,7 +213,7 @@ export default function LandingPage() {
                 <Button variant="outline" className="mt-8 w-full bg-transparent text-white border-white/50 hover:bg-white/10">Start Free</Button>
               </Card>
               
-              <Card className="bg-[#1E293B] border-2 border-primary p-8 text-left relative flex flex-col">
+              <Card className="bg-[#2a1a1d] border-2 border-primary p-8 text-left relative flex flex-col">
                 <div className="absolute top-0 right-4 -mt-4 bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold rounded-full">Most Popular</div>
                 <h3 className="text-2xl font-bold font-headline">Pro</h3>
                 <p className="text-gray-400">For serious IELTS preparation</p>
@@ -229,7 +229,7 @@ export default function LandingPage() {
                 <Button className="mt-8 w-full">Start Pro</Button>
               </Card>
 
-              <Card className="bg-[#1E293B]/50 border border-blue-900/50 p-8 text-left flex flex-col">
+              <Card className="bg-[#2a1a1d]/50 border border-red-900/50 p-8 text-left flex flex-col">
                 <h3 className="text-2xl font-bold font-headline">Team</h3>
                 <p className="text-gray-400">For teachers and institutions</p>
                 <p className="text-5xl font-bold mt-4">$39<span className="text-lg font-medium text-gray-400">/month</span></p>
@@ -283,7 +283,7 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#0F172A] border-t border-blue-900/50">
+      <footer className="bg-[#1f1013] border-t border-red-900/50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-gray-400">
            <div className="flex items-center justify-center gap-2">
               <IeltsPrepAiLogo className="h-6 w-6 text-primary" />
