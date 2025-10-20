@@ -36,7 +36,7 @@ export default function LandingPage() {
       {/* Main Content */}
       <main>
         {/* Hero Section */}
-        <section className="relative py-20 md:py-32 text-center bg-gradient-to-br from-red-50 to-white">
+        <section className="relative py-20 md:py-32 text-center bg-gradient-to-br from-red-50 via-white to-white">
           <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
               <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter text-gray-900">
@@ -53,12 +53,12 @@ export default function LandingPage() {
             </div>
             <div className="mt-20 md:mt-24">
               <p className="text-base text-gray-500">Trusted by thousands of IELTS students worldwide</p>
-              <div className="flex justify-center items-center -space-x-4 mt-6">
-                <Image src="https://picsum.photos/seed/person1/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/person2/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/person3/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/person4/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/person5/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+              <div className="flex justify-center items-center mt-6 gap-4 p-4">
+                <Image src="https://picsum.photos/seed/face1/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                <Image src="https://picsum.photos/seed/face2/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                <Image src="https://picsum.photos/seed/face3/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                <Image src="https://picsum.photos/seed/face4/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                <Image src="https://picsum.photos/seed/face5/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
               </div>
             </div>
           </div>
