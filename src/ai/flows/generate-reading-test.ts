@@ -28,7 +28,8 @@ const GenerateReadingTestInputSchema = z.object({
 export type GenerateReadingTestInput = z.infer<typeof GenerateReadingTestInputSchema>;
 
 const ReadingTestQuestionSchema = z.object({
-  question: z.string().describe('The question text. For MCQs, this should include the options, e.g., "What is the capital of France?\\nA) Paris\\nB) London\\nC) Berlin"'),
+  question: z.string().describe('The question text. For MCQs, this should be ONLY the question itself.'),
+  options: z.array(z.string()).optional().describe('For MCQs, this is an array of the option texts, e.g., ["Paris", "London", "Berlin"]'),
   answer: z.string().describe('The answer to the question. For MCQs, this should be the single letter of the correct option, e.g., "A".'),
   rationale: z.string().describe('The rationale for the answer, citing the source text.'),
   citation: z.string().describe('The citation from the source text where the answer can be found.'),
@@ -45,9 +46,29 @@ export async function generateReadingTest(input: GenerateReadingTestInput): Prom
   return generateReadingTestFlow(input);
 }
 
+const mcqOutputShape = {
+    question: "The question itself, without options.",
+    options: ["Option A text", "Option B text", "Option C text", "Option D text"],
+    answer: "The letter of the correct option (e.g., 'A')",
+    rationale: "Rationale for the answer.",
+    citation: "Citation from the source text.",
+    questionType: "MCQs"
+};
+
+const otherQuestionOutputShape = {
+    question: "The question text.",
+    answer: "The answer to the question.",
+    rationale: "Rationale for the answer.",
+    citation: "Citation from the source text.",
+    questionType: "The type of question (e.g., 'True/False/Not Given')."
+}
+
 const outputFormat = JSON.stringify(
   {
-    questions: [GenerateReadingTestOutputSchema.shape.questions.element.schema],
+    questions: [
+        mcqOutputShape,
+        otherQuestionOutputShape,
+    ],
     passage: 'The full reading passage text goes here.',
   },
   null,
@@ -67,9 +88,10 @@ Number of Questions: {{{numberOfQuestions}}}
 Time Limit: {{{timeLimit}}} minutes
 
 Generate a reading practice test with the specified number of questions, question types, and difficulty. For each question, provide an answer, rationale, and citation from the source text.
-For MCQs, the question should contain the options, and the answer should be only the letter of the correct option.
 
-Output the questions and the original passage in the following JSON format:
+IMPORTANT: For MCQs, the 'question' field should contain ONLY the question text. The options should be an array of strings in the 'options' field. The 'answer' field should be only the letter of the correct option (A, B, C, etc.).
+
+Output the questions and the original passage in the following JSON format. Refer to the shapes below for how to format different question types:
 {{{outputFormat}}}
 `,
 });
