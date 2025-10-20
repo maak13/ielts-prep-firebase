@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the IELTSPrepAI application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "creationDate": {
+          "type": "string",
+          "description": "Date and time when the user account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "creationDate"
+      ]
+    },
+    "PracticeTest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PracticeTest",
+      "type": "object",
+      "description": "Represents a generated IELTS practice test.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the practice test entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N PracticeTest)"
+        },
+        "contentSource": {
+          "type": "string",
+          "description": "URL or text content used to generate the test."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Difficulty level of the test (easy, medium, hard)."
+        },
+        "creationDate": {
+          "type": "string",
+          "description": "Date and time when the practice test was generated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "contentSource",
+        "difficulty",
+        "creationDate"
+      ]
+    },
+    "Question": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Question",
+      "type": "object",
+      "description": "Represents a single question within a practice test.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the question entity."
+        },
+        "practiceTestId": {
+          "type": "string",
+          "description": "Reference to PracticeTest. (Relationship: PracticeTest 1:N Question)"
+        },
+        "questionType": {
+          "type": "string",
+          "description": "Type of question (True/False/Not Given, Short-answer Q&A, Fill-in-the-blanks, Matching tables)."
+        },
+        "questionText": {
+          "type": "string",
+          "description": "The text of the question."
+        },
+        "answerKey": {
+          "type": "string",
+          "description": "The correct answer to the question."
+        },
+        "rationale": {
+          "type": "string",
+          "description": "Explanation of why the answer is correct, citing the source text."
+        }
+      },
+      "required": [
+        "id",
+        "practiceTestId",
+        "questionType",
+        "questionText",
+        "answerKey",
+        "rationale"
+      ]
+    },
+    "UserAnswer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserAnswer",
+      "type": "object",
+      "description": "Represents a user's answer to a specific question.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user answer entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserAnswer)"
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Reference to Question. (Relationship: Question 1:N UserAnswer)"
+        },
+        "userAnswer": {
+          "type": "string",
+          "description": "The user's provided answer."
+        },
+        "isCorrect": {
+          "type": "boolean",
+          "description": "Indicates whether the user's answer was correct."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Date and time when the user submitted the answer.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "questionId",
+        "userAnswer",
+        "isCorrect",
+        "submissionDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. User ID is used as the document ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/practiceTests/{practiceTestId}",
+        "definition": {
+          "entityName": "PracticeTest",
+          "schema": {
+            "$ref": "#/backend/entities/PracticeTest"
+          },
+          "description": "Stores practice tests created by a user. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "practiceTestId",
+              "description": "The unique identifier for the practice test."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/questions/{questionId}",
+        "definition": {
+          "entityName": "Question",
+          "schema": {
+            "$ref": "#/backend/entities/Question"
+          },
+          "description": "Stores questions within a user's practice test. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "questionId",
+              "description": "The unique identifier for the question."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/userAnswers/{userAnswerId}",
+        "definition": {
+          "entityName": "UserAnswer",
+          "schema": {
+            "$ref": "#/backend/entities/UserAnswer"
+          },
+          "description": "Stores user answers to questions. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "userAnswerId",
+              "description": "The unique identifier for the user answer."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability. It leverages path-based ownership for user-related data and avoids hierarchical authorization dependencies by denormalizing authorization data where necessary. The structure also supports secure list operations (QAPs) through structural segregation. Practice tests, questions and answers all implement the User 1:N pattern.\n\nThe `/users/{userId}` collection stores user profiles. Nested under each user are collections for practice tests (`practiceTests`), questions (`questions`), and answers (`userAnswers`). This hierarchical structure enables straightforward security rules based on path-based ownership. Each user owns their practice tests, questions, and answers.\n\nThe design ensures authorization independence. Each document contains all the information needed to determine access control, eliminating the need for `get()` calls in security rules, which are known to break atomic operations. By adopting Structural Segregation, each collection is homogeneous, meaning every document within a collection shares the same security posture. This simplifies rules. Finally, Access Modeling adheres to consistent patterns; private data is secured via path-based ownership.\n\nThis structure will support all requested QAPs, as list operations will always be constrained to the user context, enabling secure listing without filtering."
+  }
+}
