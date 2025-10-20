@@ -1,0 +1,8 @@
+import type { GenerateReadingTestOutput } from '@/ai/flows/generate-reading-test';
+
+export type Question = GenerateReadingTestOutput['questions'][0];
+export type Test = GenerateReadingTestOutput;
+
+export interface UserAnswers {
+  [key: number]: string;
+}
