@@ -263,7 +263,7 @@ export default function LandingPage() {
                 <AccordionTrigger className="text-lg text-gray-900">How accurate is the AI scoring?</AccordionTrigger>
                 <AccordionContent className="text-gray-600">
                   Our AI is trained on a massive dataset of IELTS materials and scoring guidelines. While it provides a very close estimation of your potential band score, it should be used as a tool for improvement rather than an official score. The instant feedback and rationales are designed to help you learn and improve.
-                </dAccordionContent>
+                </AccordionContent>
               </AccordionItem>
                <AccordionItem value="item-4">
                 <AccordionTrigger className="text-lg text-gray-900">Can I use my own documents?</AccordionTrigger>
