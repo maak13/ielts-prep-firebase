@@ -52,14 +52,14 @@ export default function LandingPage() {
                 </Button>
               </div>
             </div>
-            <div className="mt-16">
-              <p className="text-sm text-gray-400">Trusted by thousands of IELTS students worldwide</p>
-              <div className="flex justify-center items-center gap-4 mt-4">
-                <Image src="https://picsum.photos/seed/person1/40/40" alt="User avatar" width={40} height={40} className="rounded-full" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/person2/40/40" alt="User avatar" width={40} height={40} className="rounded-full" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/person3/40/40" alt="User avatar" width={40} height={40} className="rounded-full" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/person4/40/40" alt="User avatar" width={40} height={40} className="rounded-full" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/person5/40/40" alt="User avatar" width={40} height={40} className="rounded-full" data-ai-hint="person face"/>
+            <div className="mt-20 md:mt-24">
+              <p className="text-base text-gray-300">Trusted by thousands of IELTS students worldwide</p>
+              <div className="flex justify-center items-center -space-x-2 mt-5">
+                <Image src="https://picsum.photos/seed/person1/60/60" alt="User avatar" width={60} height={60} className="rounded-full border-2 border-[#1a0000]" data-ai-hint="person face"/>
+                <Image src="https://picsum.photos/seed/person2/60/60" alt="User avatar" width={60} height={60} className="rounded-full border-2 border-[#1a0000]" data-ai-hint="person face"/>
+                <Image src="https://picsum.photos/seed/person3/60/60" alt="User avatar" width={60} height={60} className="rounded-full border-2 border-[#1a0000]" data-ai-hint="person face"/>
+                <Image src="https://picsum.photos/seed/person4/60/60" alt="User avatar" width={60} height={60} className="rounded-full border-2 border-[#1a0000]" data-ai-hint="person face"/>
+                <Image src="https://picsum.photos/seed/person5/60/60" alt="User avatar" width={60} height={60} className="rounded-full border-2 border-[#1a0000]" data-ai-hint="person face"/>
               </div>
             </div>
           </div>
