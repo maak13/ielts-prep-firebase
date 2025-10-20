@@ -12,7 +12,7 @@ import { Header } from '@/components/header';
 import { Loader2 } from 'lucide-react';
 import type { z } from 'zod';
 import type { formSchema } from '@/components/test-generation-form';
-import { useUser, useAuth } from '@/firebase';
+import { useAuth, useFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
 
@@ -26,7 +26,7 @@ export default function DashboardPage() {
   const [timeTaken, setTimeTaken] = useState<number>(0);
 
   const { toast } = useToast();
-  const { user, isUserLoading } = useUser();
+  const { user, isUserLoading } = useFirebase();
   const auth = useAuth();
   const router = useRouter();
 
