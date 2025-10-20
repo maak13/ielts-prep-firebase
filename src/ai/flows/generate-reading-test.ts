@@ -44,6 +44,8 @@ export async function generateReadingTest(input: GenerateReadingTestInput): Prom
   return generateReadingTestFlow(input);
 }
 
+const outputFormat = JSON.stringify(GenerateReadingTestOutputSchema.shape, null, 2);
+
 const generateReadingTestPrompt = ai.definePrompt({
   name: 'generateReadingTestPrompt',
   input: {schema: GenerateReadingTestInputSchema},
@@ -59,7 +61,7 @@ Time Limit: {{{timeLimit}}} minutes
 Generate a reading practice test with the specified question types, difficulty, word limit, and time limit. For each question, provide an answer, rationale, and citation from the source text.
 
 Output the questions in the following JSON format:
-{{${JSON.stringify(GenerateReadingTestOutputSchema.shape)}}}
+{{{outputFormat}}}
 `,
 });
 
@@ -70,7 +72,7 @@ const generateReadingTestFlow = ai.defineFlow(
     outputSchema: GenerateReadingTestOutputSchema,
   },
   async input => {
-    const {output} = await generateReadingTestPrompt(input);
+    const {output} = await generateReadingTestPrompt({...input, outputFormat});
     return output!;
   }
 );
