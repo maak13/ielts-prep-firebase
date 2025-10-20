@@ -53,7 +53,7 @@ export default function LandingPage() {
             </div>
             <div className="mt-20 md:mt-24">
               <p className="text-base text-gray-500">Trusted by thousands of IELTS students worldwide</p>
-              <div className="flex justify-center items-center mt-6 gap-4 p-4">
+              <div className="flex justify-center items-center mt-6 gap-x-4 md:gap-x-6 p-4">
                 <Image src="https://picsum.photos/seed/face1/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
                 <Image src="https://picsum.photos/seed/face2/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
                 <Image src="https://picsum.photos/seed/face3/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
@@ -116,29 +116,24 @@ export default function LandingPage() {
             <p className="mt-4 max-w-2xl mx-auto text-gray-600">
               Three simple steps to create personalized IELTS Reading practice.
             </p>
-            <div className="grid md:grid-cols-3 gap-8 mt-16 relative">
-               <div className="absolute top-8 left-0 w-full h-px bg-gray-200 hidden md:block"></div>
-               <div className="absolute top-8 left-0 w-full h-full flex justify-around items-start hidden md:flex">
-                  <div className="w-1/3 border-t-2 border-dashed border-gray-300 mt-8"></div>
-                  <div className="w-1/3 border-t-2 border-dashed border-gray-300 mt-8"></div>
-               </div>
-
+            <div className="grid md:grid-cols-3 gap-8 mt-16 items-start relative">
+              <div className="absolute top-8 left-0 w-full h-px bg-gray-200 hidden md:block" aria-hidden="true"></div>
               <div className="relative z-10 flex flex-col items-center">
-                <div className="bg-primary/10 border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
+                <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
                   <Upload className="w-8 h-8" />
                 </div>
                 <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">1. Upload Your Content</h3>
                 <p className="mt-2 text-gray-600">Paste a URL, upload a PDF or DOCX, or copy-paste any text you want to practice with.</p>
               </div>
               <div className="relative z-10 flex flex-col items-center">
-                <div className="bg-primary/10 border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
+                <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
                   <Settings className="w-8 h-8" />
                 </div>
                 <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">2. Configure Your Test</h3>
                 <p className="mt-2 text-gray-600">Choose question types, difficulty level, number of questions, and time limits.</p>
               </div>
               <div className="relative z-10 flex flex-col items-center">
-                <div className="bg-primary/10 border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
+                <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
                   <FileText className="w-8 h-8" />
                 </div>
                 <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">3. Practice & Review</h3>
@@ -268,7 +263,7 @@ export default function LandingPage() {
                 <AccordionTrigger className="text-lg text-gray-900">How accurate is the AI scoring?</AccordionTrigger>
                 <AccordionContent className="text-gray-600">
                   Our AI is trained on a massive dataset of IELTS materials and scoring guidelines. While it provides a very close estimation of your potential band score, it should be used as a tool for improvement rather than an official score. The instant feedback and rationales are designed to help you learn and improve.
-                </AccordionContent>
+                </dAccordionContent>
               </AccordionItem>
                <AccordionItem value="item-4">
                 <AccordionTrigger className="text-lg text-gray-900">Can I use my own documents?</AccordionTrigger>
