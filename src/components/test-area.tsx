@@ -121,8 +121,8 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
             <h2 className="text-2xl font-semibold font-headline mb-4 flex-shrink-0">
               Reading Passage
             </h2>
-            <Card className="flex-grow flex flex-col">
-              <ScrollArea className="h-full w-full">
+            <Card className="flex-grow overflow-hidden">
+              <ScrollArea className="h-full">
                 <CardContent className="p-6">
                   <p className="whitespace-pre-wrap text-base leading-relaxed">
                     {testData.passage}
