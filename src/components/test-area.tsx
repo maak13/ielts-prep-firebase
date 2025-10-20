@@ -52,8 +52,8 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
 
   return (
     <Form {...form}>
-      <form onSubmit={handleSubmit}>
-        <div className="flex justify-between items-center mb-6">
+      <form onSubmit={handleSubmit} className="flex flex-col h-[calc(100vh-140px)]">
+        <div className="flex justify-between items-center mb-6 flex-shrink-0">
             <div className="flex items-center gap-4">
               <h1 className="font-headline text-3xl">IELTS Practice Test</h1>
               <Badge variant="outline">{testData.questions.length} Questions</Badge>
@@ -69,11 +69,11 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
             </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-[calc(100vh-200px)]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 flex-grow min-h-0">
             {/* Left Column: Reading Passage */}
-            <div className="flex flex-col">
-              <h2 className="text-2xl font-semibold font-headline mb-4">Reading Passage</h2>
-              <Card className="flex-grow">
+            <div className="flex flex-col min-h-0">
+              <h2 className="text-2xl font-semibold font-headline mb-4 flex-shrink-0">Reading Passage</h2>
+              <Card className="flex-grow flex flex-col">
                 <ScrollArea className="h-full w-full">
                   <CardContent className="p-6">
                     <p className="whitespace-pre-wrap text-base leading-relaxed">
@@ -85,8 +85,8 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
             </div>
 
             {/* Right Column: Questions */}
-            <div className="flex flex-col">
-              <h2 className="text-2xl font-semibold font-headline mb-4">Questions</h2>
+            <div className="flex flex-col min-h-0">
+              <h2 className="text-2xl font-semibold font-headline mb-4 flex-shrink-0">Questions</h2>
               <ScrollArea className="h-full w-full pr-4">
                 <div className="space-y-6">
                   {testData.questions.map((q, index) => (
