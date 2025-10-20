@@ -37,6 +37,7 @@ const ReadingTestQuestionSchema = z.object({
 
 const GenerateReadingTestOutputSchema = z.object({
   questions: z.array(ReadingTestQuestionSchema).describe('The generated reading test questions.'),
+  passage: z.string().describe('The reading passage for the test.'),
 });
 export type GenerateReadingTestOutput = z.infer<typeof GenerateReadingTestOutputSchema>;
 
@@ -44,13 +45,20 @@ export async function generateReadingTest(input: GenerateReadingTestInput): Prom
   return generateReadingTestFlow(input);
 }
 
-const outputFormat = JSON.stringify(GenerateReadingTestOutputSchema.shape, null, 2);
+const outputFormat = JSON.stringify(
+  {
+    questions: GenerateReadingTestOutputSchema.shape.questions.shape,
+    passage: 'The full reading passage text goes here.',
+  },
+  null,
+  2
+);
 
 const generateReadingTestPrompt = ai.definePrompt({
   name: 'generateReadingTestPrompt',
   input: {schema: GenerateReadingTestInputSchema},
   output: {schema: GenerateReadingTestOutputSchema},
-  prompt: `You are an expert IELTS test generator. Your job is to generate a reading practice test based on the provided content.
+  prompt: `You are an expert IELTS test generator. Your job is to generate a reading practice test based on the provided content. You must also return the original content as the 'passage'.
 
 Content: {{{content}}}
 Question Types: {{#each questionTypes}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
@@ -60,7 +68,7 @@ Time Limit: {{{timeLimit}}} minutes
 
 Generate a reading practice test with the specified question types, difficulty, word limit, and time limit. For each question, provide an answer, rationale, and citation from the source text.
 
-Output the questions in the following JSON format:
+Output the questions and the original passage in the following JSON format:
 {{{outputFormat}}}
 `,
 });
@@ -73,6 +81,10 @@ const generateReadingTestFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await generateReadingTestPrompt({...input, outputFormat});
-    return output!;
+    if (!output) {
+      throw new Error('Failed to generate reading test.');
+    }
+    // Ensure the passage is the original content
+    return {...output, passage: input.content};
   }
 );
