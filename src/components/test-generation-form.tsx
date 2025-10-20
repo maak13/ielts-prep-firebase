@@ -228,7 +228,22 @@ export function TestGenerationForm({ onGenerate }: TestGenerationFormProps) {
                     <FormItem>
                       <FormLabel className="text-lg font-semibold flex items-center"><Hash className="mr-2 h-5 w-5"/>Number of Questions</FormLabel>
                       <FormControl>
-                        <Input type="number" {...field} />
+                        <Input
+                          type="number"
+                          {...field}
+                          min={4}
+                          max={10}
+                          onChange={e => {
+                            let value = parseInt(e.target.value, 10);
+                            if (isNaN(value)) {
+                                field.onChange('');
+                                return;
+                            }
+                            if (value > 10) value = 10;
+                            if (value < 4 && e.target.value !== '') value = 4;
+                            field.onChange(value);
+                          }}
+                        />
                       </FormControl>
                       <FormDescription>Min 4, Max 10.</FormDescription>
                       <FormMessage />
