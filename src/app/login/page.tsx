@@ -32,6 +32,8 @@ export default function LoginPage() {
     }
   };
 
+  const isAuthReady = !isUserLoading && auth;
+
   if (isUserLoading || user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-secondary">
@@ -51,8 +53,8 @@ export default function LoginPage() {
           <CardDescription>Sign in to continue to your dashboard</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button onClick={handleGoogleSignIn} className="w-full text-lg" size="lg" disabled={!auth}>
-            {!auth ? (
+          <Button onClick={handleGoogleSignIn} className="w-full text-lg" size="lg" disabled={!isAuthReady}>
+            {!isAuthReady ? (
               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
             ) : (
               <svg className="mr-2 h-5 w-5" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
