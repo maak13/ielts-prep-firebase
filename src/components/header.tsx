@@ -1,7 +1,8 @@
 import { IeltsPrepAiLogo } from './icons';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
-export function Header() {
+export function Header({ children }: { children?: ReactNode }) {
   return (
     <header className="border-b bg-background">
       <div className="container mx-auto px-4">
@@ -12,6 +13,9 @@ export function Header() {
               IELTSPrepAI
             </span>
           </Link>
+          <div className="ml-auto">
+            {children}
+          </div>
         </div>
       </div>
     </header>

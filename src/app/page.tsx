@@ -24,9 +24,9 @@ export default function LandingPage() {
               <Link href="#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground">FAQ</Link>
             </nav>
             <div className="flex items-center gap-4">
-              <Link href="/dashboard" className="text-sm font-medium text-muted-foreground hover:text-foreground">Sign In</Link>
+              <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-foreground">Sign In</Link>
               <Button asChild>
-                <Link href="/dashboard">Get Started</Link>
+                <Link href="/login">Get Started</Link>
               </Button>
             </div>
           </div>
@@ -47,20 +47,20 @@ export default function LandingPage() {
               </p>
               <div className="mt-10">
                 <Button size="lg" asChild>
-                  <Link href="/dashboard">Get Started Free</Link>
+                  <Link href="/login">Get Started Free</Link>
                 </Button>
               </div>
             </div>
             <div className="mt-20 md:mt-24">
-              <p className="text-base text-gray-500">Trusted by thousands of IELTS students worldwide</p>
-              <div className="flex justify-center items-center mt-6 gap-x-4 md:gap-x-6 p-4">
-                <Image src="https://picsum.photos/seed/face1/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/face2/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/face3/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/face4/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                <Image src="https://picsum.photos/seed/face5/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-              </div>
-            </div>
+               <p className="text-base text-gray-500">Trusted by thousands of IELTS students worldwide</p>
+               <div className="flex justify-center items-center mt-6 gap-x-4 md:gap-x-6 p-4">
+                 <Image src="https://picsum.photos/seed/face1/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                 <Image src="https://picsum.photos/seed/face2/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                 <Image src="https://picsum.photos/seed/face3/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                 <Image src="https://picsum.photos/seed/face4/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                 <Image src="https://picsum.photos/seed/face5/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+               </div>
+             </div>
           </div>
         </section>
 
@@ -117,29 +117,29 @@ export default function LandingPage() {
               Three simple steps to create personalized IELTS Reading practice.
             </p>
             <div className="grid md:grid-cols-3 gap-8 mt-16 items-start relative">
-              <div className="absolute top-8 left-0 w-full h-px bg-gray-200 hidden md:block" aria-hidden="true"></div>
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
-                  <Upload className="w-8 h-8" />
-                </div>
-                <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">1. Upload Your Content</h3>
-                <p className="mt-2 text-gray-600">Paste a URL, upload a PDF or DOCX, or copy-paste any text you want to practice with.</p>
-              </div>
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
-                  <Settings className="w-8 h-8" />
-                </div>
-                <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">2. Configure Your Test</h3>
-                <p className="mt-2 text-gray-600">Choose question types, difficulty level, number of questions, and time limits.</p>
-              </div>
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
-                  <FileText className="w-8 h-8" />
-                </div>
-                <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">3. Practice & Review</h3>
-                <p className="mt-2 text-gray-600">Take the test, get instant scoring, and review detailed explanations with answer citations.</p>
-              </div>
-            </div>
+               <div className="absolute top-8 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gray-200 hidden md:block" aria-hidden="true" />
+               <div className="relative z-10 flex flex-col items-center">
+                 <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
+                   <Upload className="w-8 h-8" />
+                 </div>
+                 <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">1. Upload Your Content</h3>
+                 <p className="mt-2 text-gray-600">Paste a URL, upload a PDF or DOCX, or copy-paste any text you want to practice with.</p>
+               </div>
+               <div className="relative z-10 flex flex-col items-center">
+                 <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
+                   <Settings className="w-8 h-8" />
+                 </div>
+                 <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">2. Configure Your Test</h3>
+                 <p className="mt-2 text-gray-600">Choose question types, difficulty level, number of questions, and time limits.</p>
+               </div>
+               <div className="relative z-10 flex flex-col items-center">
+                 <div className="bg-white border-2 border-primary text-primary w-16 h-16 rounded-full flex items-center justify-center">
+                   <FileText className="w-8 h-8" />
+                 </div>
+                 <h3 className="mt-6 text-xl font-semibold font-headline text-gray-900">3. Practice & Review</h3>
+                 <p className="mt-2 text-gray-600">Take the test, get instant scoring, and review detailed explanations with answer citations.</p>
+               </div>
+             </div>
           </div>
         </section>
 
@@ -204,7 +204,7 @@ export default function LandingPage() {
                   <li className="flex items-center gap-2"><Check className="text-green-500"/>Basic analytics</li>
                   <li className="flex items-center gap-2"><Check className="text-green-500"/>Up to 500 words per document</li>
                 </ul>
-                <Button variant="outline" className="mt-8 w-full">Start Free</Button>
+                <Button variant="outline" className="mt-8 w-full" asChild><Link href="/login">Start Free</Link></Button>
               </Card>
               
               <Card className="border-2 border-primary p-8 text-left relative flex flex-col shadow-2xl shadow-primary/20">
@@ -220,7 +220,7 @@ export default function LandingPage() {
                   <li className="flex items-center gap-2"><Check className="text-green-500"/>Band score estimation</li>
                   <li className="flex items-center gap-2"><Check className="text-green-500"/>Progress tracking</li>
                 </ul>
-                <Button className="mt-8 w-full">Start Pro</Button>
+                <Button className="mt-8 w-full" asChild><Link href="/login">Start Pro</Link></Button>
               </Card>
 
               <Card className="p-8 text-left flex flex-col">

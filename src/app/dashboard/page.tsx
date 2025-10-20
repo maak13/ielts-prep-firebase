@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import type { Test, UserAnswers } from '@/lib/types';
 import { handleGenerateTest } from '@/app/actions';
@@ -11,6 +12,9 @@ import { Header } from '@/components/header';
 import { Loader2 } from 'lucide-react';
 import type { z } from 'zod';
 import type { formSchema } from '@/components/test-generation-form';
+import { useUser, useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { Button } from '@/components/ui/button';
 
 type View = 'form' | 'loading' | 'test' | 'results';
 
@@ -22,6 +26,15 @@ export default function DashboardPage() {
   const [timeTaken, setTimeTaken] = useState<number>(0);
 
   const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
 
   const onGenerateTest = async (values: z.infer<typeof formSchema>) => {
     setView('loading');
@@ -81,9 +94,27 @@ export default function DashboardPage() {
     setTimeTaken(0);
   };
 
+  const handleSignOut = async () => {
+    if (auth) {
+      await signOut(auth);
+      router.push('/');
+    }
+  };
+  
+  if (isUserLoading || !user) {
+    return (
+      <div className="flex flex-col min-h-screen bg-secondary justify-center items-center">
+        <Loader2 className="w-12 h-12 animate-spin text-primary" />
+        <p className="mt-4 text-lg text-muted-foreground">Loading...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col min-h-screen bg-secondary">
-      <Header />
+      <Header>
+        <Button variant="outline" onClick={handleSignOut}>Sign Out</Button>
+      </Header>
       <main className="flex-grow container mx-auto px-4 py-8 md:py-12">
         <div className="max-w-4xl mx-auto">
           {view === 'form' && <TestGenerationForm onGenerate={onGenerateTest} />}

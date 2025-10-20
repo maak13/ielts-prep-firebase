@@ -1,0 +1,64 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { useAuth, useUser } from '@/firebase';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { IeltsPrepAiLogo } from '@/components/icons';
+import { Loader2 } from 'lucide-react';
+
+export default function LoginPage() {
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
+
+  const handleGoogleSignIn = async () => {
+    if (auth) {
+      const provider = new GoogleAuthProvider();
+      try {
+        await signInWithPopup(auth, provider);
+        // The useEffect will handle the redirect
+      } catch (error) {
+        console.error('Error during sign-in:', error);
+      }
+    }
+  };
+
+  if (isUserLoading || user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-secondary">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-secondary p-4">
+      <Card className="w-full max-w-md shadow-lg">
+        <CardHeader className="text-center">
+          <div className="mx-auto mb-4 flex items-center justify-center">
+            <IeltsPrepAiLogo className="h-12 w-12 text-primary" />
+          </div>
+          <CardTitle className="text-3xl font-headline">Welcome to IELTSPrepAI</CardTitle>
+          <CardDescription>Sign in to continue to your dashboard</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button onClick={handleGoogleSignIn} className="w-full text-lg" size="lg">
+            <svg className="mr-2 h-5 w-5" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+              <path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 126 21.2 173.4 58.2L345 141.4C322.8 122.2 289.2 106.8 248 106.8 163.6 106.8 94.2 175.8 94.2 256s69.4 149.2 153.8 149.2c88.4 0 135.2-68.8 140.2-101.8H248v-85.4h236.2c2.4 12.8 3.8 26.6 3.8 41.2z"></path>
+            </svg>
+            Sign In with Google
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
