@@ -15,7 +15,7 @@ export async function handleGenerateTest(values: z.infer<typeof formSchema>) {
       content: content,
       questionTypes: values.questionTypes as any,
       difficulty: values.difficulty,
-      wordLimit: values.wordLimit,
+      numberOfQuestions: values.numberOfQuestions,
       timeLimit: values.timeLimit,
     });
     

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import type { Test, UserAnswers } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
@@ -18,6 +18,29 @@ type TestAreaProps = {
   testData: Test;
   onSubmit: (answers: UserAnswers, timeTaken: number) => void;
 };
+
+function McqOptions({ question, field, index }: { question: string, field: any, index: number }) {
+  const parts = question.split('\n').filter(p => p.trim() !== '');
+  const qText = parts[0];
+  const options = parts.slice(1);
+
+  return (
+    <div>
+      <p className="mb-4 text-base">{qText}</p>
+      <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-col gap-2">
+        {options.map(option => {
+          const value = option.split(')')[0];
+          return (
+            <FormItem key={option} className="flex items-center space-x-2">
+              <RadioGroupItem value={value} id={`q${index}-${value}`} />
+              <Label htmlFor={`q${index}-${value}`}>{option}</Label>
+            </FormItem>
+          );
+        })}
+      </RadioGroup>
+    </div>
+  );
+}
 
 export function TestArea({ testData, onSubmit }: TestAreaProps) {
   const form = useForm();
@@ -98,27 +121,33 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel className="text-lg font-semibold">{`Question ${index + 1}`}</FormLabel>
-                            <p className="mb-4 text-base">{q.question}</p>
+                            
                             <FormControl>
                               {q.questionType === 'True/False/Not Given' ? (
-                                <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-4">
-                                  <FormItem className="flex items-center space-x-2">
-                                    <RadioGroupItem value="True" id={`q${index}-true`} />
-                                    <Label htmlFor={`q${index}-true`}>True</Label>
-                                  </FormItem>
-                                  <FormItem className="flex items-center space-x-2">
-                                    <RadioGroupItem value="False" id={`q${index}-false`} />
-                                    <Label htmlFor={`q${index}-false`}>False</Label>
-                                  </FormItem>
-                                  <FormItem className="flex items-center space-x-2">
-                                    <RadioGroupItem value="Not Given" id={`q${index}-notgiven`} />
-                                    <Label htmlFor={`q${index}-notgiven`}>Not Given</Label>
-                                  </FormItem>
-                                </RadioGroup>
-                              ) : q.questionType === 'Short-answer Q&A' ? (
-                                <Input {...field} placeholder={`Your answer (max ${testData.wordLimit} words)`} />
+                                <>
+                                  <p className="mb-4 text-base">{q.question}</p>
+                                  <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-4">
+                                    <FormItem className="flex items-center space-x-2">
+                                      <RadioGroupItem value="True" id={`q${index}-true`} />
+                                      <Label htmlFor={`q${index}-true`}>True</Label>
+                                    </FormItem>
+                                    <FormItem className="flex items-center space-x-2">
+                                      <RadioGroupItem value="False" id={`q${index}-false`} />
+                                      <Label htmlFor={`q${index}-false`}>False</Label>
+                                    </FormItem>
+                                    <FormItem className="flex items-center space-x-2">
+                                      <RadioGroupItem value="Not Given" id={`q${index}-notgiven`} />
+                                      <Label htmlFor={`q${index}-notgiven`}>Not Given</Label>
+                                    </FormItem>
+                                  </RadioGroup>
+                                </>
+                              ) : q.questionType === 'MCQs' ? (
+                                <McqOptions question={q.question} field={field} index={index} />
                               ) : (
-                                <Textarea {...field} placeholder="Your answer" />
+                                <>
+                                 <p className="mb-4 text-base">{q.question}</p>
+                                 <Textarea {...field} placeholder="Your answer" />
+                                </>
                               )}
                             </FormControl>
                           </FormItem>

@@ -19,11 +19,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { FileText, Link, UploadCloud, Timer, WrapText, ChevronRight } from 'lucide-react';
+import { FileText, Link, UploadCloud, Timer, Hash, ChevronRight } from 'lucide-react';
 
 const questionTypes = [
   { id: 'True/False/Not Given', label: 'True/False/Not Given' },
-  { id: 'Short-answer Q&A', label: 'Short-answer Q&A' },
+  { id: 'MCQs', label: 'MCQs' },
   { id: 'Fill-in-the-blanks', label: 'Fill-in-the-blanks' },
   { id: 'Matching tables', label: 'Matching tables' },
 ] as const;
@@ -38,7 +38,7 @@ export const formSchema = z.object({
   difficulty: z.enum(['easy', 'medium', 'hard'], {
     required_error: 'You need to select a difficulty level.',
   }),
-  wordLimit: z.coerce.number().min(1, 'Word limit must be at least 1.'),
+  numberOfQuestions: z.coerce.number().min(4, 'Number of questions must be at least 4.').max(10, 'Number of questions cannot exceed 10.'),
   timeLimit: z.coerce.number().min(1, 'Time limit must be at least 1 minute.'),
 }).refine(data => {
     if (data.sourceType === 'text') return data.sourceText && data.sourceText.length > 100;
@@ -63,7 +63,7 @@ export function TestGenerationForm({ onGenerate }: TestGenerationFormProps) {
       sourceText: '',
       questionTypes: ["True/False/Not Given"],
       difficulty: 'medium',
-      wordLimit: 10,
+      numberOfQuestions: 5,
       timeLimit: 20,
     },
   });
@@ -223,14 +223,14 @@ export function TestGenerationForm({ onGenerate }: TestGenerationFormProps) {
 
                 <FormField
                   control={form.control}
-                  name="wordLimit"
+                  name="numberOfQuestions"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-lg font-semibold flex items-center"><WrapText className="mr-2 h-5 w-5"/>Word Limit</FormLabel>
+                      <FormLabel className="text-lg font-semibold flex items-center"><Hash className="mr-2 h-5 w-5"/>Number of Questions</FormLabel>
                       <FormControl>
                         <Input type="number" {...field} />
                       </FormControl>
-                      <FormDescription>For short-answer questions.</FormDescription>
+                      <FormDescription>Min 4, Max 10.</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
