@@ -2,12 +2,14 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { useAuth, useFirebase } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { IeltsPrepAiLogo } from '@/components/icons';
 import { Loader2 } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -52,7 +54,7 @@ export default function LoginPage() {
           <CardTitle className="text-3xl font-headline">Welcome to IELTSPrepAI</CardTitle>
           <CardDescription>Sign in to continue to your dashboard</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
           <Button onClick={handleGoogleSignIn} className="w-full text-lg" size="lg" disabled={!isAuthReady}>
             {!isAuthReady ? (
               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -62,6 +64,15 @@ export default function LoginPage() {
               </svg>
             )}
             Sign In with Google
+          </Button>
+          <div className="relative">
+            <Separator />
+            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center bg-card px-2">
+              <span className="bg-card px-2 text-xs uppercase text-muted-foreground">Or</span>
+            </div>
+          </div>
+          <Button variant="outline" className="w-full" asChild>
+            <Link href="/">Back to Home</Link>
           </Button>
         </CardContent>
       </Card>
