@@ -4,7 +4,7 @@ import type { Test, UserAnswers } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { CheckCircle2, XCircle, Clock, Target, MessageSquareQuote } from 'lucide-react';
+import { CheckCircle2, XCircle, Clock, Target, MessageSquareQuote, Award } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 
 type TestResultsProps = {
@@ -21,6 +21,25 @@ const formatTime = (seconds: number) => {
     return `${minutes}m ${secs}s`;
 };
 
+const calculateBandScore = (percentage: number): number => {
+  const score = percentage / 100;
+  if (score >= 0.97) return 9.0;
+  if (score >= 0.93) return 8.5;
+  if (score >= 0.88) return 8.0;
+  if (score >= 0.82) return 7.5;
+  if (score >= 0.75) return 7.0;
+  if (score >= 0.67) return 6.5;
+  if (score >= 0.58) return 6.0;
+  if (score >= 0.48) return 5.5;
+  if (score >= 0.38) return 5.0;
+  if (score >= 0.32) return 4.5;
+  if (score >= 0.25) return 4.0;
+  if (score >= 0.18) return 3.5;
+  if (score >= 0.12) return 3.0;
+  if (score >= 0.08) return 2.5;
+  return score > 0 ? 2.0 : 1.0;
+};
+
 export function TestResults({
   testData,
   userAnswers,
@@ -34,7 +53,8 @@ export function TestResults({
     return correctAnswer === userAnswer;
   };
   
-  const scoreColor = score >= 80 ? 'bg-green-500' : score >= 50 ? 'bg-yellow-500' : 'bg-red-500';
+  const bandScore = calculateBandScore(score);
+  const scoreColor = score >= 75 ? 'text-green-500' : score >= 50 ? 'text-yellow-500' : 'text-destructive';
 
   return (
     <div className="space-y-8">
@@ -44,11 +64,17 @@ export function TestResults({
           <CardDescription>Here's how you performed on the test.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-            <div className='text-center'>
+          <div className="grid grid-cols-2 gap-6 items-center">
+            <div className='text-center border-r pr-6'>
                 <p className="text-muted-foreground">Your Score</p>
-                <p className="text-7xl font-bold" style={{color: `hsl(var(--${score >= 80 ? 'accent' : 'destructive'}))`}}>{Math.round(score)}%</p>
+                <p className={`text-7xl font-bold ${scoreColor}`}>{Math.round(score)}%</p>
             </div>
-          <Progress value={score} className="w-full h-4 [&>*]:bg-accent" />
+             <div className='text-center'>
+                <p className="text-muted-foreground">Estimated Band Score</p>
+                <p className={`text-7xl font-bold ${scoreColor}`}>{bandScore.toFixed(1)}</p>
+            </div>
+          </div>
+          <Progress value={score} className={`h-3 [&>*]:bg-${scoreColor.replace('text-', '')}`} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
             <Card className="p-4">
               <div className="flex items-center justify-center gap-2">
