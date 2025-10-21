@@ -1,3 +1,4 @@
+
 import type { DemoTest } from './types';
 
 export const demoTest1Data: DemoTest = {
@@ -99,14 +100,36 @@ export const demoTest1Data: DemoTest = {
       id: 'part-2',
       title: 'Part 2',
       passage: {
-        title: 'Reading Passage 2',
-        content: '<p>This is where the content for Reading Passage 2 will go. Please provide the text.</p>',
+        title: 'The Scarlet Pimpernel of the Vatican',
+        imageId: 'scarlet-pimpernel-vatican',
+        content: `
+          <p class="mb-4">Born in Kiskeam in his mother's native North Cork, Hugh O'Flaherty was brought up in Killarney, where his father was the steward of a local golf club. He was the eldest of four children, and, from an early age, appeared to have a vocation for the priesthood. His fondness for the church was formed in part during his education, which began at Presentation Brothers' School in a local monastery in his home town. He later attended Waterford College, but the priesthood was always going to be his calling, so he applied to Mungret College in Limerick and was accepted into the seminary there. He was posted to Rome as a young seminarian in 1922, the year in which Mussolini came to power. While studying in Rome, he earned a degree in theology and was ordained in 1925 before going on to study there for a further two years, earning his doctorates in divinity, canon law and philosophy.</p>
+          <p class="mb-4">O'Flaherty, posted at various times over the next few years in Egypt, Haiti, San Domingo and Czechoslovakia, as well as Palestine, soon proved himself a very able diplomat. His golfing skills were also noted, and he developed a number of high-profile connections in Italy through the world of golf, often playing with the likes of ex-king Alfonso of Spain and Count Ciano, Mussolini's son-in-law. These people were no doubt impressed by the golfing talents of the man, which were, considering he had been playing the game since early childhood and was a natural, by then rather impressive to say the least. O'Flaherty would come to rely on his high profile, as well as his 'high' connections in the coming years as war broke out in Europe and Italy aligned itself with Hitler's Germany and its policy of discriminating against minority groups. His connections would give him the power and influence to make a difference to the lives of thousands of innocent people when the time came, whilst his high profile made the German and Italian authorities slow to move against him.</p>
+          <p class="mb-4">In the autumn of 1942, the Germans and Italians started to crack down on prominent figures they viewed as being hostile to their goals. As their policies became more and more extreme, many people started to become alarmed by fascist propaganda. The German and Italian governments were not interested in justice, they were aligned on an ideological level and started to execute their policy of ethnically cleansing Italy of the so-called 'unwanted': Jews, blacks, gypsies and so on. O'Flaherty, on the other hand, having socialised with many prominent Jews throughout his time in Italy, did not adhere to the Nazi ideology, and it was then that he started to act, protecting innocent Jews and other victims of injustice, and keeping them away from the claws of the Italian and German police, whose orders were to ship them to concentration camps.</p>
+          <p class="mb-4">O'Flaherty used his old college and indeed his own official residence as hiding places for the people he was trying to protect. As the situation got more and more desperate, and the numbers of people threatened grew, he even turned to using monasteries and convents as hideouts, calling in favours from old friends in these places who, by agreeing to house the 'unwanted', were not just risking a reprimand from the fascists had they been caught but were endangering their own lives by being party to O'Flaherty's campaign. In the summer of 1943, O'Flaherty extended his efforts to include helping escaped British prisoners-of-war and shot-down allied airmen. Calling once again on his contacts, he developed a network of apartments in which to house them until their safe return to Britain could be arranged.</p>
+        `,
       },
       questions: [
         {
-          id: 'q2-1',
+          id: 'q2-14',
           type: 'MCQs',
-          prompt: 'This is a placeholder for a Part 2 question.',
+          prompt: 'Question 14: This is a placeholder for question 14.',
+          options: ['A', 'B', 'C', 'D'],
+          answer: 'A',
+          rationale: 'Placeholder rationale.'
+        },
+        {
+          id: 'q2-15',
+          type: 'MCQs',
+          prompt: 'Question 15: This is a placeholder for question 15.',
+          options: ['A', 'B', 'C', 'D'],
+          answer: 'A',
+          rationale: 'Placeholder rationale.'
+        },
+        {
+          id: 'q2-16',
+          type: 'MCQs',
+          prompt: 'Question 16: This is a placeholder for question 16.',
           options: ['A', 'B', 'C', 'D'],
           answer: 'A',
           rationale: 'Placeholder rationale.'
