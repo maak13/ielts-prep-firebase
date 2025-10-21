@@ -7,9 +7,15 @@ export type DemoQuestion = {
     statements: string[];
     options: string[];
   };
-  answer: string | string[]; // String for single answers, array for matching tables
+  // For fill-in-the-blanks with a passage
+  passage?: string;
+  sentences?: string[];
+  answers?: string[];
+  
+  answer: string | string[]; // String for single answers, array for multi-part questions
   rationale: string;
   imageUrl?: string;
+  statements?: string[];
 };
 
 export type DemoTestPart = {
