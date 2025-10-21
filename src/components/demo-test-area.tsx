@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/select';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
+import { Input } from '@/components/ui/input';
 
 type DemoTestAreaProps = {
   testData: DemoTest;
