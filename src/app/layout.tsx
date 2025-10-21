@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 import { FirebaseProvider } from '@/firebase/provider';
+import { Body } from './body';
 
 export const metadata: Metadata = {
   title: 'IELTSPrepAI',
@@ -23,12 +24,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased h-full">
-        <FirebaseProvider>
-          {children}
-        </FirebaseProvider>
+      <Body>
+        <FirebaseProvider>{children}</FirebaseProvider>
         <Toaster />
-      </body>
+      </Body>
     </html>
   );
 }
