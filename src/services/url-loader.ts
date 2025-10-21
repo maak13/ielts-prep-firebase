@@ -4,9 +4,10 @@ import fetch from 'node-fetch';
 import * as cheerio from 'cheerio';
 
 /**
- * Fetches content from a URL and extracts the main text content.
+ * Fetches content from a URL and extracts the main text content,
+ * preserving paragraph structure.
  * @param url The URL to fetch content from.
- * @returns A string containing the cleaned text content of the page.
+ * @returns A string containing the cleaned and formatted text content of the page.
  */
 export async function loadFromUrl(url: string): Promise<string> {
   try {
@@ -17,19 +18,40 @@ export async function loadFromUrl(url: string): Promise<string> {
     const html = await response.text();
     const $ = cheerio.load(html);
 
-    // Remove script and style elements
-    $('script, style').remove();
+    // Remove elements that are typically not part of the main content
+    $('script, style, nav, header, footer, aside, .sidebar, .ad, .advertisement, .ad-container, .related-posts, .comments, .cookie-banner').remove();
 
-    // Attempt to find the main article body, common in news sites and blogs
-    let mainContent = $('article').text() || $('main').text() || $('.post-content').text() || $('.entry-content').text();
+    // Find the best candidate for the main content
+    let mainContent;
+    const selectors = ['article', 'main', '[role="main"]', '.post-content', '.entry-content', '#content', '#main'];
+    for (const selector of selectors) {
+      if ($(selector).length) {
+        mainContent = $(selector);
+        break;
+      }
+    }
 
+    // If no specific container is found, fall back to the body
     if (!mainContent) {
-        // Fallback to the whole body if specific containers are not found
-        mainContent = $('body').text();
+        mainContent = $('body');
     }
     
-    // Clean up the text: remove excess whitespace and newlines
-    const cleanedText = mainContent.replace(/\s+/g, ' ').trim();
+    // Extract text from paragraphs and headers to maintain some structure
+    const textBlocks: string[] = [];
+    mainContent.find('h1, h2, h3, h4, h5, h6, p').each((i, el) => {
+        const text = $(el).text().trim();
+        if (text) {
+            textBlocks.push(text);
+        }
+    });
+
+    if (textBlocks.length === 0) {
+        // If no paragraphs or headers were found, fall back to the raw text of the container
+        return mainContent.text().replace(/\s\s+/g, ' ').trim();
+    }
+    
+    // Join the blocks with newlines to preserve paragraph breaks
+    const cleanedText = textBlocks.join('\n\n');
     
     return cleanedText;
 
