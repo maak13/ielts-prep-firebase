@@ -131,8 +131,6 @@ export const demoTest1Data: DemoTest = {
           id: 'q2-19-26',
           type: 'Fill-in-the-blanks',
           prompt: 'Questions 19-26: Complete the summary below. Choose NO MORE THAN TWO WORDS from the text for each answer.',
-          // For simplicity in this format, we'll present the cloze text as part of the prompt.
-          // In a more advanced UI, this could be interactive.
           passage: `Hugh O'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19)__________. In 1922, he moved to Rome to continue his studies. After being (20)__________, he stayed on to complete his doctorates. He was a very able diplomat and also a talented (21)__________. He used his connections to help people when war broke out. In 1942, he started hiding Jews and other 'unwanted' people to protect them from the (22)__________ and German police. He used his old college and official residence as (23)__________. He also used monasteries and convents. In 1943, he started helping escaped (24)__________ and allied airmen. He set up a network of (25)__________ to hide them. He was known as the Scarlet Pimpernel of the (26)__________.`,
           answers: ['Limerick', 'ordained', 'golfer', 'Italian', 'hiding places', 'prisoners-of-war', 'apartments', 'Vatican'],
           rationale: 'Each blank is filled with words taken directly from the passage as instructed.'
@@ -159,7 +157,7 @@ export const demoTest1Data: DemoTest = {
             <p class="mb-4">The shape of a snowflake is determined by the atmospheric conditions present at the time of its formation, specifically temperature and humidity. Between 0 and -3 degrees Celsius, thin flat crystals called planar crystals grow. From -3 to 8, the crystals form needles or prisms with pencil-like shapes. The shape then reverts back to plate-like until after 22 degrees Celsius when column-like structures (needles and prisms, etc.) begin to form again. At temperatures of 22 degrees and below, as well as the column-like structures, more complex growth patterns also form.</p>
             
             <h3 class="font-bold text-lg mb-4">Snowfall in the British Isles</h3>
-            <p class="mb-4">Snowfall occurs frequently in the U.K., but the quantities are typically small and it seldom persists for very long. In recent years, a trend towards milder, wetter winters has been developing, though the 2010/11, 2011/12 and 2012/13 winters seem to have bucked the trend and, indeed, represent the longest period of</p>
+            <p class="mb-4">Snowfall occurs frequently in the U.K., but the quantities are typically small and it seldom persists for very long. In recent years, a trend towards milder, wetter winters has been developing, though the 2010/11, 2011/12 and 2012/13 winters seem to have bucked the trend and, indeed, represent the longest period of cold winters in the U.K. since the 1960s. This may be a blip, but it could also be the beginning of a new cycle of colder winters. Either way, it is a reminder that the weather is an unpredictable beast.</p>
         `,
       },
       questions: [
@@ -211,3 +209,5 @@ export const demoTest1Data: DemoTest = {
     },
   ],
 };
+
+    

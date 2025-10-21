@@ -91,37 +91,25 @@ function QuestionRenderer({ question, control }: { question: DemoQuestion; contr
           return (
             <div>
               <p className="mb-4 text-base">{question.prompt}</p>
-              <div dangerouslySetInnerHTML={{ __html: question.passage || ''}} className="mb-4 space-y-2" />
-               {question.sentences?.map((sentence, index) => (
-                  <FormField
-                    key={`${question.id}-sentence-${index}`}
-                    control={control}
-                    name={`${question.id}[${index}]`}
-                    render={({ field }) => (
-                      <FormItem className="mb-4">
-                        <FormLabel>{sentence.replace(`(${19 + index})`, `(${19 + index}) _____`)}</FormLabel>
-                        <FormControl>
-                           <Input {...field} placeholder={`Answer for (${19+index})`} />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
-               ))}
-                {question.id === 'q3-36-40' && question.sentences?.map((sentence, index) => (
+              {question.passage && <div dangerouslySetInnerHTML={{ __html: question.passage }} className="mb-4 space-y-2" />}
+               {question.sentences?.map((sentence, index) => {
+                  const qNum = (question.id === 'q3-36-40') ? 36 + index : 19 + index;
+                  return (
                     <FormField
-                    key={`${question.id}-sentence-${index}`}
-                    control={control}
-                    name={`${question.id}[${index}]`}
-                    render={({ field }) => (
-                      <FormItem className="mb-4">
-                        <FormLabel>{sentence}</FormLabel>
-                        <FormControl>
-                           <Input {...field} placeholder={`Answer for (${36+index})`} />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
-                ))}
+                      key={`${question.id}-sentence-${index}`}
+                      control={control}
+                      name={`${question.id}[${index}]`}
+                      render={({ field }) => (
+                        <FormItem className="mb-4">
+                          <FormLabel>{sentence.replace(`(${qNum})`, `(${qNum}) _____`)}</FormLabel>
+                          <FormControl>
+                            <Input {...field} placeholder={`Answer for (${qNum})`} />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                  )
+               })}
             </div>
           );
       default:
@@ -209,7 +197,7 @@ export function DemoTestArea({ testData, onSubmit }: DemoTestAreaProps) {
                               />
                           </div>
                         )}
-                        <div className="prose" dangerouslySetInnerHTML={{ __html: currentPart.passage.content }} />
+                        <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: currentPart.passage.content }} />
                     </CardContent>
                 </ScrollArea>
             </Card>
@@ -251,3 +239,5 @@ export function DemoTestArea({ testData, onSubmit }: DemoTestAreaProps) {
     </FormProvider>
   );
 }
+
+    
