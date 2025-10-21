@@ -31,7 +31,7 @@ function McqOptions({
 
   return (
     <div>
-      <p className="mb-4 text-base">{question.question}</p>
+      <p className="mb-2 font-medium">{question.question}</p>
       <RadioGroup
         onValueChange={field.onChange}
         defaultValue={field.value}
@@ -166,11 +166,12 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
                                 <FormLabel className="text-lg font-semibold">{`Question ${
                                   index + 1
                                 }`}</FormLabel>
+                                <p className="text-sm text-muted-foreground mb-4">{q.instruction}</p>
 
                                 <FormControl>
                                   {q.questionType === 'True/False/Not Given' ? (
                                     <>
-                                      <p className="mb-4 text-base">{q.question}</p>
+                                      <p className="mb-4 font-medium">{q.question}</p>
                                       <RadioGroup
                                         onValueChange={field.onChange}
                                         defaultValue={field.value}
@@ -213,9 +214,17 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
                                     />
                                   ) : (
                                     <>
-                                      <p className="mb-4 text-base">
+                                      <p className="mb-4 whitespace-pre-wrap font-medium">
                                         {q.question}
                                       </p>
+                                      {q.options && (
+                                         <Card className="p-4 mb-4 bg-muted text-sm">
+                                             <p className="font-semibold">Options</p>
+                                             <ul className="list-disc pl-5 mt-2">
+                                                {q.options.map((opt, i) => <li key={i}>{opt}</li>)}
+                                             </ul>
+                                         </Card>
+                                      )}
                                       <Textarea
                                         {...field}
                                         placeholder="Your answer"

@@ -10,5 +10,5 @@ export type TestConfig = GenerateReadingTestInput;
 
 
 export interface UserAnswers {
-  [key: number]: string;
+  [key: string]: string;
 }

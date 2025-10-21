@@ -29,8 +29,9 @@ const GenerateReadingTestInputSchema = z.object({
 export type GenerateReadingTestInput = z.infer<typeof GenerateReadingTestInputSchema>;
 
 const ReadingTestQuestionSchema = z.object({
-  question: z.string().describe('The question text. For MCQs, this should be ONLY the question itself.'),
-  options: z.array(z.string()).optional().describe('For MCQs, this is an array of the option texts, e.g., ["Paris", "London", "Berlin"]'),
+  instruction: z.string().describe('The instruction for the question. e.g., "Complete the sentences below."'),
+  question: z.string().describe('The question text. For MCQs, this should be ONLY the question itself. For Matching, it should be the list of items to match.'),
+  options: z.array(z.string()).optional().describe('For MCQs, this is an array of the option texts, e.g., ["Paris", "London", "Berlin"]. For Matching, it can be the options to match against.'),
   answer: z.string().describe('The answer to the question. For MCQs, this should be the single letter of the correct option, e.g., "A".'),
   rationale: z.string().describe('The rationale for the answer, citing the source text.'),
   citation: z.string().describe('The citation from the source text where the answer can be found.'),
@@ -47,6 +48,7 @@ export async function generateQuestionsOnly(input: GenerateReadingTestInput): Pr
 }
 
 const mcqOutputShape = {
+    instruction: "Choose the correct letter, A, B, C or D.",
     question: "The question itself, without options.",
     options: ["Option A text", "Option B text", "Option C text", "Option D text"],
     answer: "The letter of the correct option (e.g., 'A')",
@@ -56,7 +58,8 @@ const mcqOutputShape = {
 };
 
 const otherQuestionOutputShape = {
-    question: "The question text.",
+    instruction: "The instruction for this question type (e.g., Do the following statements agree with the information given in the reading passage?).",
+    question: "The question text (e.g., The writer suggests that...).",
     answer: "The answer to the question.",
     rationale: "Rationale for the answer.",
     citation: "Citation from the source text.",
@@ -86,9 +89,13 @@ Difficulty: {{{difficulty}}}
 Number of Questions: {{{numberOfQuestions}}}
 Time Limit: {{{timeLimit}}} minutes
 
-Generate a reading practice test with the specified number of questions, question types, and difficulty. For each question, provide an answer, rationale, and citation from the source text.
+Generate a reading practice test with the specified number of questions, question types, and difficulty. For each question, provide an instruction, the question text, an answer, a rationale, and a citation from the source text.
 
-IMPORTANT: For MCQs, the 'question' field should contain ONLY the question text. The options should be an array of strings in the 'options' field. The 'answer' field should be only the letter of the correct option (A, B, C, etc.).
+IMPORTANT: 
+- The 'instruction' field should contain the instruction for the question (e.g., "Choose the correct letter, A, B, C or D.").
+- The 'question' field should contain ONLY the question text itself. 
+- For MCQs, the options should be an array of strings in the 'options' field. The 'answer' field should be only the letter of the correct option (A, B, C, etc.).
+- For Matching questions, include the list of items to match in the 'question' field and the options to match against in the 'options' field.
 
 Output ONLY the questions in the following JSON format. Refer to the shapes below for how to format different question types:
 {{{outputFormat}}}
