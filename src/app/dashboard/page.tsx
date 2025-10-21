@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
@@ -8,13 +9,10 @@ import { handleGenerateTest } from '@/app/actions';
 import { TestGenerationForm } from '@/components/test-generation-form';
 import { TestArea } from '@/components/test-area';
 import { TestResults } from '@/components/test-results';
-import { Header } from '@/components/header';
 import { Loader2 } from 'lucide-react';
 import type { z } from 'zod';
 import type { formSchema } from '@/components/test-generation-form';
-import { useAuth, useFirebase } from '@/firebase';
-import { signOut } from 'firebase/auth';
-import { Button } from '@/components/ui/button';
+import { useFirebase } from '@/firebase';
 
 type View = 'form' | 'loading' | 'test' | 'results';
 
@@ -27,7 +25,6 @@ export default function DashboardPage() {
 
   const { toast } = useToast();
   const { user, isUserLoading } = useFirebase();
-  const auth = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -93,13 +90,6 @@ export default function DashboardPage() {
     setScore(0);
     setTimeTaken(0);
   };
-
-  const handleSignOut = async () => {
-    if (auth) {
-      await signOut(auth);
-      router.push('/');
-    }
-  };
   
   if (isUserLoading || !user) {
     return (
@@ -112,9 +102,6 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-secondary">
-      <Header>
-        <Button variant="outline" onClick={handleSignOut}>Sign Out</Button>
-      </Header>
       <main className="flex-grow container mx-auto px-4 py-8 md:py-12">
         <div className="max-w-7xl mx-auto">
           {view === 'form' && <TestGenerationForm onGenerate={onGenerateTest} />}
