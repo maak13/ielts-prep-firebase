@@ -38,7 +38,7 @@ export default function DashboardPage() {
     const result = await handleGenerateTest(values);
 
     if (result.success && result.data) {
-      setTestData(result.data);
+      setTestData({ ...result.data, passage: result.data.passage || values.sourceText || '' });
       setUserAnswers({});
       setView('test');
     } else {

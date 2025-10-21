@@ -13,7 +13,7 @@ import {
   SidebarInset,
 } from '@/components/ui/sidebar';
 import { IeltsPrepAiLogo } from '@/components/icons';
-import { Home, FileText, History, Settings, LogOut } from 'lucide-react';
+import { Home, FileText, History, Settings, LogOut, Bookmark } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth, useFirebase } from '@/firebase';
@@ -52,11 +52,11 @@ export default function DashboardLayout({
               <SidebarMenuButton
                 asChild
                 isActive={pathname === '/dashboard'}
-                tooltip={{ children: 'Home' }}
+                tooltip={{ children: 'Dashboard' }}
               >
                 <Link href="/dashboard">
                   <Home />
-                  <span>Home</span>
+                  <span>Dashboard</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -66,7 +66,7 @@ export default function DashboardLayout({
                 isActive={pathname.startsWith('/dashboard/practice')}
                 tooltip={{ children: 'Practice' }}
               >
-                <Link href="/dashboard">
+                <Link href="/dashboard/practice">
                   <FileText />
                   <span>Practice</span>
                 </Link>
@@ -84,6 +84,18 @@ export default function DashboardLayout({
                   <span>History</span>
                 </Link>
               </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith('/dashboard/saved')}
+                    disabled
+                    tooltip={{children: 'Saved'}}>
+                    <Link href="#">
+                        <Bookmark/>
+                        <span>Saved</span>
+                    </Link>
+                </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
               <SidebarMenuButton
