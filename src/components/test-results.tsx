@@ -1,6 +1,6 @@
 'use client';
 
-import type { Test, UserAnswers } from '@/lib/types';
+import type { Test, UserAnswers, Question } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -40,6 +40,70 @@ const calculateBandScore = (percentage: number): number => {
   return score > 0 ? 2.0 : 1.0;
 };
 
+const QuestionResult = ({ q, index, userAnswers }: { q: Question, index: number, userAnswers: UserAnswers }) => {
+  const normalize = (val: string | undefined) => val?.trim().toLowerCase() ?? '';
+  
+  const getUserAnswerDisplay = (answer: any) => {
+    if (typeof answer === 'undefined' || answer === null) {
+      return <span className="italic">No answer provided</span>;
+    }
+    if (typeof answer === 'object') {
+      return Object.values(answer).join(', ');
+    }
+    return String(answer);
+  };
+
+  const isCorrect = (q: Question, userAnswer: any): boolean => {
+    if (Array.isArray(q.answer)) {
+      if (typeof userAnswer !== 'object' || userAnswer === null) return false;
+      const userAnswersArray = Object.values(userAnswer).map(normalize);
+      return q.answer.every((ans, i) => normalize(ans) === userAnswersArray[i]);
+    }
+    if (typeof userAnswer === 'object' && userAnswer !== null) return false;
+    return normalize(q.answer) === normalize(userAnswer);
+  };
+  
+  const userAnswer = userAnswers[index];
+  const correct = isCorrect(q, userAnswer);
+  const correctAnswerDisplay = Array.isArray(q.answer) ? q.answer.join(', ') : q.answer;
+
+  return (
+    <AccordionItem value={`item-${index}`} key={index}>
+      <AccordionTrigger className="text-lg hover:no-underline">
+        <div className="flex items-center gap-4">
+          {correct ? (
+            <CheckCircle2 className="h-6 w-6 text-green-500 flex-shrink-0" />
+          ) : (
+            <XCircle className="h-6 w-6 text-destructive flex-shrink-0" />
+          )}
+          <span className="text-left flex-1">{`Question ${index + 1}: ${q.question}`}</span>
+        </div>
+      </AccordionTrigger>
+      <AccordionContent className="space-y-4 pt-2 pl-14">
+        <div className="space-y-1">
+          <p className="font-semibold">Your Answer:</p>
+          <p className={`p-2 rounded-md ${correct ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+            {getUserAnswerDisplay(userAnswer)}
+          </p>
+        </div>
+          <div className="space-y-1">
+          <p className="font-semibold">Correct Answer:</p>
+          <p className="p-2 rounded-md bg-blue-100 text-blue-800">{correctAnswerDisplay}</p>
+        </div>
+        <div className="space-y-1">
+          <p className="font-semibold flex items-center gap-2"><MessageSquareQuote className="h-5 w-5"/>Rationale:</p>
+          <p className="p-2 rounded-md bg-muted text-muted-foreground italic">"{q.rationale}"</p>
+        </div>
+        <div className="space-y-1">
+          <p className="font-semibold">Citation from text:</p>
+          <p className="p-2 rounded-md bg-gray-100 text-gray-600 text-sm">...{q.citation}...</p>
+        </div>
+      </AccordionContent>
+    </AccordionItem>
+  );
+};
+
+
 export function TestResults({
   testData,
   userAnswers,
@@ -47,14 +111,8 @@ export function TestResults({
   timeTaken,
   onStartNewTest,
 }: TestResultsProps) {
-  const isCorrect = (index: number) => {
-    const correctAnswer = testData.questions[index].answer.trim().toLowerCase();
-    const userAnswer = userAnswers[index]?.trim().toLowerCase();
-    return correctAnswer === userAnswer;
-  };
-  
-  const bandScore = calculateBandScore(score);
   const scoreColor = score >= 75 ? 'text-green-500' : score >= 50 ? 'text-yellow-500' : 'text-destructive';
+  const bandScore = calculateBandScore(score);
 
   return (
     <div className="space-y-8">
@@ -102,38 +160,7 @@ export function TestResults({
         <CardContent>
           <Accordion type="single" collapsible className="w-full">
             {testData.questions.map((q, index) => (
-              <AccordionItem value={`item-${index}`} key={index}>
-                <AccordionTrigger className="text-lg hover:no-underline">
-                  <div className="flex items-center gap-4">
-                    {isCorrect(index) ? (
-                      <CheckCircle2 className="h-6 w-6 text-green-500 flex-shrink-0" />
-                    ) : (
-                      <XCircle className="h-6 w-6 text-destructive flex-shrink-0" />
-                    )}
-                    <span className="text-left flex-1">{`Question ${index + 1}: ${q.question}`}</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-2 pl-14">
-                  <div className="space-y-1">
-                    <p className="font-semibold">Your Answer:</p>
-                    <p className={`p-2 rounded-md ${isCorrect(index) ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-                      {userAnswers[index] || <span className="italic">No answer provided</span>}
-                    </p>
-                  </div>
-                   <div className="space-y-1">
-                    <p className="font-semibold">Correct Answer:</p>
-                    <p className="p-2 rounded-md bg-blue-100 text-blue-800">{q.answer}</p>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="font-semibold flex items-center gap-2"><MessageSquareQuote className="h-5 w-5"/>Rationale:</p>
-                    <p className="p-2 rounded-md bg-muted text-muted-foreground italic">"{q.rationale}"</p>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="font-semibold">Citation from text:</p>
-                     <p className="p-2 rounded-md bg-gray-100 text-gray-600 text-sm">...{q.citation}...</p>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
+              <QuestionResult key={index} q={q} index={index} userAnswers={userAnswers} />
             ))}
           </Accordion>
         </CardContent>

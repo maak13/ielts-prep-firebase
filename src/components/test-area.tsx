@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useFieldArray } from 'react-hook-form';
 import type { Test, UserAnswers, Question } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -9,9 +9,17 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form';
 import { Timer, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 type TestAreaProps = {
   testData: Test;
@@ -56,6 +64,138 @@ function McqOptions({
     </div>
   );
 }
+
+function QuestionRenderer({ question, index, control }: { question: Question, index: number, control: any }) {
+
+  if (question.questionType === 'True/False/Not Given') {
+    return (
+      <FormField
+        control={control}
+        name={String(index)}
+        render={({ field }) => (
+          <FormItem>
+            <p className="mb-4 font-medium">{question.question}</p>
+            <RadioGroup
+              onValueChange={field.onChange}
+              defaultValue={field.value}
+              className="flex gap-4"
+            >
+              <FormItem className="flex items-center space-x-2">
+                <RadioGroupItem value="True" id={`q${index}-true`} />
+                <Label htmlFor={`q${index}-true`}>True</Label>
+              </FormItem>
+              <FormItem className="flex items-center space-x-2">
+                <RadioGroupItem value="False" id={`q${index}-false`} />
+                <Label htmlFor={`q${index}-false`}>False</Label>
+              </FormItem>
+              <FormItem className="flex items-center space-x-2">
+                <RadioGroupItem value="Not Given" id={`q${index}-notgiven`} />
+                <Label htmlFor={`q${index}-notgiven`}>Not Given</Label>
+              </FormItem>
+            </RadioGroup>
+          </FormItem>
+        )}
+      />
+    );
+  }
+
+  if (question.questionType === 'MCQs') {
+    return (
+       <FormField
+        control={control}
+        name={String(index)}
+        render={({ field }) => (
+          <FormItem>
+             <McqOptions question={question} field={field} index={index} />
+          </FormItem>
+        )}
+      />
+    )
+  }
+
+  if (question.questionType === 'Matching tables') {
+    const itemsToMatch = question.question.split('\n').filter(s => s.trim() !== '');
+    return (
+      <div className="space-y-4">
+        <p className="mb-4 whitespace-pre-wrap font-medium">{question.question}</p>
+        {question.options && (
+            <Card className="p-4 mb-4 bg-muted text-sm">
+                <p className="font-semibold">Options</p>
+                <ul className="list-none mt-2 space-y-1">
+                    {question.options.map((opt, i) => <li key={i}>{opt}</li>)}
+                </ul>
+            </Card>
+        )}
+        {itemsToMatch.map((item, itemIndex) => (
+          <FormField
+            key={itemIndex}
+            control={control}
+            name={`${index}.${itemIndex}`}
+            render={({ field }) => (
+              <FormItem className="grid grid-cols-2 gap-4 items-center">
+                <FormLabel>{item}</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select..." />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {question.options?.map(opt => {
+                        const optionValue = opt.split('.')[0];
+                        return (
+                           <SelectItem key={opt} value={optionValue}>{opt}</SelectItem>
+                        )
+                    })}
+                  </SelectContent>
+                </Select>
+              </FormItem>
+            )}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  if (question.questionType === 'Fill-in-the-blanks') {
+    const numBlanks = Array.isArray(question.answer) ? question.answer.length : 1;
+     return (
+        <div className="space-y-4">
+            <p className="mb-4 whitespace-pre-wrap font-medium">{question.question}</p>
+            {Array.from({ length: numBlanks }).map((_, blankIndex) => (
+                 <FormField
+                    key={blankIndex}
+                    control={control}
+                    name={`${index}.${blankIndex}`}
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Answer for blank {blankIndex + 1}</FormLabel>
+                             <FormControl>
+                                <Input {...field} placeholder={`Answer ${blankIndex + 1}`} />
+                            </FormControl>
+                        </FormItem>
+                    )}
+                />
+            ))}
+        </div>
+    );
+  }
+
+  // Default fallback for simple text answers
+  return (
+    <FormField
+      control={control}
+      name={String(index)}
+      render={({ field }) => (
+        <FormItem>
+          <p className="mb-4 whitespace-pre-wrap font-medium">{question.question}</p>
+          <Textarea {...field} placeholder="Your answer" />
+        </FormItem>
+      )}
+    />
+  );
+}
+
 
 export function TestArea({ testData, onSubmit }: TestAreaProps) {
   const form = useForm();
@@ -158,83 +298,11 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
                     {testData.questions.map((q, index) => (
                       <Card key={index}>
                         <CardContent className="p-6">
-                          <FormField
-                            control={form.control}
-                            name={String(index)}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel className="text-lg font-semibold">{`Question ${
-                                  index + 1
-                                }`}</FormLabel>
-                                <p className="text-sm text-muted-foreground mb-4">{q.instruction}</p>
-
-                                <FormControl>
-                                  {q.questionType === 'True/False/Not Given' ? (
-                                    <>
-                                      <p className="mb-4 font-medium">{q.question}</p>
-                                      <RadioGroup
-                                        onValueChange={field.onChange}
-                                        defaultValue={field.value}
-                                        className="flex gap-4"
-                                      >
-                                        <FormItem className="flex items-center space-x-2">
-                                          <RadioGroupItem
-                                            value="True"
-                                            id={`q${index}-true`}
-                                          />
-                                          <Label htmlFor={`q${index}-true`}>
-                                            True
-                                          </Label>
-                                        </FormItem>
-                                        <FormItem className="flex items-center space-x-2">
-                                          <RadioGroupItem
-                                            value="False"
-                                            id={`q${index}-false`}
-                                          />
-                                          <Label htmlFor={`q${index}-false`}>
-                                            False
-                                          </Label>
-                                        </FormItem>
-                                        <FormItem className="flex items-center space-x-2">
-                                          <RadioGroupItem
-                                            value="Not Given"
-                                            id={`q${index}-notgiven`}
-                                          />
-                                          <Label htmlFor={`q${index}-notgiven`}>
-                                            Not Given
-                                          </Label>
-                                        </FormItem>
-                                      </RadioGroup>
-                                    </>
-                                  ) : q.questionType === 'MCQs' ? (
-                                    <McqOptions
-                                      question={q}
-                                      field={field}
-                                      index={index}
-                                    />
-                                  ) : (
-                                    <>
-                                      <p className="mb-4 whitespace-pre-wrap font-medium">
-                                        {q.question}
-                                      </p>
-                                      {q.options && (
-                                         <Card className="p-4 mb-4 bg-muted text-sm">
-                                             <p className="font-semibold">Options</p>
-                                             <ul className="list-disc pl-5 mt-2">
-                                                {q.options.map((opt, i) => <li key={i}>{opt}</li>)}
-                                             </ul>
-                                         </Card>
-                                      )}
-                                      <Textarea
-                                        {...field}
-                                        placeholder="Your answer"
-                                      />
-                                    </>
-                                  )}
-                                </FormControl>
-                              </FormItem>
-                            )}
-                          />
+                          <FormLabel className="text-lg font-semibold">{`Question ${
+                              index + 1
+                            }`}</FormLabel>
+                            <p className="text-sm text-muted-foreground mb-4">{q.instruction}</p>
+                           <QuestionRenderer question={q} index={index} control={form.control} />
                         </CardContent>
                       </Card>
                     ))}
