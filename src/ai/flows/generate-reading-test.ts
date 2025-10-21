@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { loadFromUrl } from '@/services/url-loader';
 
 const QuestionTypeSchema = z.enum([
   'True/False/Not Given',
@@ -96,6 +97,15 @@ Output the questions and the original passage in the following JSON format. Refe
 `,
 });
 
+function isUrl(str: string): boolean {
+  try {
+    new URL(str);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 const generateReadingTestFlow = ai.defineFlow(
   {
     name: 'generateReadingTestFlow',
@@ -103,11 +113,22 @@ const generateReadingTestFlow = ai.defineFlow(
     outputSchema: GenerateReadingTestOutputSchema,
   },
   async input => {
-    const {output} = await generateReadingTestPrompt({...input, outputFormat});
+    let passageContent = input.content;
+
+    if (isUrl(passageContent)) {
+      try {
+        passageContent = await loadFromUrl(passageContent);
+      } catch (error) {
+        console.error(`Failed to load content from URL: ${input.content}`, error);
+        throw new Error(`Could not fetch article from the provided URL. Please check if the URL is correct and public.`);
+      }
+    }
+    
+    const {output} = await generateReadingTestPrompt({...input, content: passageContent, outputFormat});
     if (!output) {
       throw new Error('Failed to generate reading test.');
     }
     // Ensure the passage is the original content
-    return {...output, passage: input.content};
+    return {...output, passage: passageContent};
   }
 );
