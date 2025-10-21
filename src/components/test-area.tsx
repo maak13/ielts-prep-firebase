@@ -64,6 +64,11 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
   const areQuestionsLoading = testData.questions.length === 0;
 
   useEffect(() => {
+    if (areQuestionsLoading) {
+      return;
+    }
+
+    startTime.current = Date.now();
     const timer = setInterval(() => {
       setTime((prevTime) => {
         if (prevTime <= 1) {
@@ -74,8 +79,9 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
         return prevTime - 1;
       });
     }, 1000);
+
     return () => clearInterval(timer);
-  }, []);
+  }, [areQuestionsLoading]);
 
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
@@ -88,7 +94,7 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
 
   const handleSubmit = form.handleSubmit((data) => {
     const endTime = Date.now();
-    const timeTakenInSeconds = Math.floor((endTime - startTime.current) / 1000);
+    const timeTakenInSeconds = areQuestionsLoading ? 0 : Math.floor((endTime - startTime.current) / 1000);
     onSubmit(data, timeTakenInSeconds);
   });
 
