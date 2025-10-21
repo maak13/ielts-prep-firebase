@@ -11,6 +11,12 @@
       "description": "Black and white portrait of Hugh O'Flaherty, 'The Scarlet Pimpernel of the Vatican'",
       "imageUrl": "https://images.unsplash.com/photo-1575089625344-33430b8a2529?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxIdWdoJTIwTydGbGFoZXJ0eXxlbnwwfHx8fDE3MjE4MTk3NjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "historic portrait"
+    },
+    {
+      "id": "all-about-snow",
+      "description": "Close-up of a snowflake on a blue background with the text 'All you need to know about snow'",
+      "imageUrl": "https://images.unsplash.com/photo-1542601700-1634359495b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbG93Zmxha2V8ZW58MHx8fHwxNzIyNDk4MTk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "snowflake macro"
     }
   ]
 }

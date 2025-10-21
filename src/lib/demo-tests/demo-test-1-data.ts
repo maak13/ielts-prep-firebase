@@ -140,16 +140,39 @@ export const demoTest1Data: DemoTest = {
       id: 'part-3',
       title: 'Part 3',
       passage: {
-        title: 'Reading Passage 3',
-        content: '<p>This is where the content for Reading Passage 3 will go. Please provide the text.</p>',
+        title: 'All you need to know about snow',
+        imageId: 'all-about-snow',
+        content: `
+            <h3 class="font-bold text-lg mb-4">Types of Snowfall</h3>
+            <p class="mb-4">Snow is typically the product of weather conditions in which an extratropical cyclone has formed. Extratropical cyclones bring extremely hazardous weather, such as high winds and heavy rain or snow, and are often referred to as windstorms in Europe. The band of precipitation associated with their warm front is often very extensive. When the warm front and cold front collide, snow can result on the poleward side of the precipitation band; that is, on the northern side in the Northern Hemisphere and on the southern side in the Southern Hemisphere.</p>
+            <p class="mb-4">Lake-effect snow is another kind of common snowfall. Although the name suggests a particular correspondence of this type of precipitation to lake features, in fact, all narrow bands of water may generate it. Lake-effect snow occurs when the water temperature is considerably higher than the air temperature of a cold front progressing over a large water mass. Warm moist air is then attracted upward at a relatively fast rate, condensing to form vertically oriented clouds. If the temperature difference between the body of water and the air above is significant, say, 13 degrees or more, this can result in heavy and prolonged snowfall.</p>
+            <p class="mb-4">Mountainous areas are also prone to experiencing heavy snowfall. Accumulations typically occur on the windward side of the mountain as precipitation is 'squeezed out' of the warm moist air as it is forced to ascend the slopes; the moisture condenses upon contact with the colder air found at higher altitudes and heavy snowfall can then occur if ground conditions are sufficiently cold.</p>
+            
+            <h3 class="font-bold text-lg mb-4">How Snow Is Formed</h3>
+            <p class="mb-4">Snow crystals, tiny supercooled cloud droplets, form at extremely low temperatures in the atmosphere. Temperatures lower than minus 35 degrees Celsius are required for this supercool moisture to freeze by itself. In warmer clouds, an aerosol particle such as clay or desert dust, or an ice nucleus is needed for the freezing to start.</p>
+            <p class="mb-4">Once a droplet of water has frozen, it starts to grow in the supersaturated environment of the cloud. Eventually, due to its size, the cloud will not be able to contain the ice crystal anymore. At this point the ice crystal will fall to the ground and, if it is not melted by warmer air at lower altitudes, it will do so as snow. Although the ice crystals that land on the ground are actually transparent, hollow imperfections in them mean that light is scattered and they often appear white in colour owing to diffuse reflection of the whole spectrum of light.</p>
+            
+            <h3 class="font-bold text-lg mb-4">The Snowflake</h3>
+            <p class="mb-4">The shape of a snowflake is determined by the atmospheric conditions present at the time of its formation, specifically temperature and humidity. Between 0 and -3 degrees Celsius, thin flat crystals called planar crystals grow. From -3 to 8, the crystals form needles or prisms with pencil-like shapes. The shape then reverts back to plate-like until after 22 degrees Celsius when column-like structures (needles and prisms, etc.) begin to form again. At temperatures of 22 degrees and below, as well as the column-like structures, more complex growth patterns also form.</p>
+            
+            <h3 class="font-bold text-lg mb-4">Snowfall in the British Isles</h3>
+            <p class="mb-4">Snowfall occurs frequently in the U.K., but the quantities are typically small and it seldom persists for very long. In recent years, a trend towards milder, wetter winters has been developing, though the 2010/11, 2011/12 and 2012/13 winters seem to have bucked the trend and, indeed, represent the longest period of</p>
+        `,
       },
       questions: [
         {
-          id: 'q3-1',
+          id: 'q3-27',
           type: 'Fill-in-the-blanks',
-          prompt: 'This is a placeholder for a Part 3 ________.',
-          answer: 'question',
-          rationale: 'Placeholder rationale.'
+          prompt: 'Question 27: This is a placeholder for question 27. The answer is ________.',
+          answer: 'placeholder',
+          rationale: 'This is a placeholder rationale.'
+        },
+        {
+          id: 'q3-28',
+          type: 'Fill-in-the-blanks',
+          prompt: 'Question 28: This is another placeholder. The answer is ________.',
+          answer: 'placeholder',
+          rationale: 'This is a placeholder rationale.'
         }
       ],
     },
