@@ -5,20 +5,24 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, Lock } from "lucide-react";
+import Link from "next/link";
 
 export default function PracticePage() {
   const demoTests = [
     {
+      id: "demo-1",
       title: "IELTS Demo Test 1",
       description: "A full-length IELTS Reading practice test to familiarize you with the test format.",
       isPro: false,
     },
     {
+      id: "demo-2",
       title: "IELTS Demo Test 2",
       description: "Another complete IELTS Reading practice test to help you hone your skills.",
-      isPro: false,
+      isPro: true,
     },
     {
+      id: "demo-3",
       title: "IELTS Demo Test 3",
       description: "Advanced IELTS Reading practice with challenging questions for higher band scores.",
       isPro: true,
@@ -54,7 +58,9 @@ export default function PracticePage() {
                     Upgrade to Access
                   </Button>
                 ) : (
-                  <Button className="w-full">Start Test</Button>
+                  <Button className="w-full" asChild>
+                    <Link href={`/dashboard/practice/${test.id}`}>Start Test</Link>
+                  </Button>
                 )}
               </CardFooter>
             </Card>
