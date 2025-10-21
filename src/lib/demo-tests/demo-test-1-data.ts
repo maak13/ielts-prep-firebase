@@ -137,14 +137,14 @@ export const demoTest1Data: DemoTest = {
           prompt: 'Questions 19-26: Complete the summary below. Choose NO MORE THAN TWO WORDS from the text for each answer.',
           passage: `Hugh O'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19)__________. In 1922, he moved to Rome to continue his studies. After being (20)__________, he stayed on to complete his doctorates. He was a very able diplomat and also a talented (21)__________. He used his connections to help people when war broke out. In 1942, he started hiding Jews and other 'unwanted' people to protect them from the (22)__________ and German police. He used his old college and official residence as (23)__________. He also used monasteries and convents. In 1943, he started helping escaped (24)__________ and allied airmen. He set up a network of (25)__________ to hide them. He was known as the Scarlet Pimpernel of the (26)__________.`,
           sentences: [
-            'Hugh O\'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19).',
-            'In 1922, he moved to Rome to continue his studies. After being (20), he stayed on to complete his doctorates.',
-            'He was a very able diplomat and also a talented (21).',
-            'He used his connections to help people when war broke out. In 1942, he started hiding Jews and other \'unwanted\' people to protect them from the (22) and German police.',
-            'He used his old college and official residence as (23).',
-            'He also used monasteries and convents. In 1943, he started helping escaped (24) and allied airmen.',
-            'He set up a network of (25) to hide them.',
-            'He was known as the Scarlet Pimpernel of the (26).'
+            "Hugh O'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19) __________.",
+            "In 1922, he moved to Rome to continue his studies. After being (20) __________, he stayed on to complete his doctorates.",
+            "He was a very able diplomat and also a talented (21) __________.",
+            "He used his connections to help people when war broke out. In 1942, he started hiding Jews and other 'unwanted' people to protect them from the (22) __________ and German police.",
+            "He used his old college and official residence as (23) __________.",
+            "He also used monasteries and convents. In 1943, he started helping escaped (24) __________ and allied airmen.",
+            "He set up a network of (25) __________ to hide them.",
+            "He was known as the Scarlet Pimpernel of the (26) __________."
           ],
           answer: ['Limerick', 'ordained', 'golfer', 'Italian', 'hiding places', 'prisoners-of-war', 'apartments', 'Vatican'],
           rationale: 'Each blank is filled with words taken directly from the passage as instructed.'
@@ -223,3 +223,5 @@ export const demoTest1Data: DemoTest = {
     },
   ],
 };
+
+    
