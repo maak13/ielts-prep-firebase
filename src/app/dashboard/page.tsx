@@ -116,7 +116,7 @@ export default function DashboardPage() {
         <Button variant="outline" onClick={handleSignOut}>Sign Out</Button>
       </Header>
       <main className="flex-grow container mx-auto px-4 py-8 md:py-12">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           {view === 'form' && <TestGenerationForm onGenerate={onGenerateTest} />}
           {view === 'loading' && (
             <div className="flex flex-col items-center justify-center text-center h-96">
