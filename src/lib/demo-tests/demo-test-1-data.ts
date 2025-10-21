@@ -41,11 +41,11 @@ export const demoTest1Data: DemoTest = {
           rationale: 'Based on the text descriptions of each dog\'s temperament and characteristics.'
         },
         {
-          id: 'q1-6',
-          type: 'True/False/Not Given',
-          prompt: 'Question 6: Irish Wolfhounds are not good with children.',
-          answer: 'False',
-          rationale: 'The text states, "the Irish Wolfhound is a very social animal and does well with young children."',
+            id: 'q1-6',
+            type: 'True/False/Not Given',
+            prompt: 'Question 6: Irish Wolfhounds are not good with children.',
+            answer: 'False',
+            rationale: 'The text states, "the Irish Wolfhound is a very social animal and does well with young children."',
         },
         {
             id: 'q1-7',
@@ -109,6 +109,8 @@ export const demoTest1Data: DemoTest = {
           <p class="mb-4">O'Flaherty, posted at various times over the next few years in Egypt, Haiti, San Domingo and Czechoslovakia, as well as Palestine, soon proved himself a very able diplomat. His golfing skills were also noted, and he developed a number of high-profile connections in Italy through the world of golf, often playing with the likes of ex-king Alfonso of Spain and Count Ciano, Mussolini's son-in-law. These people were no doubt impressed by the golfing talents of the man, which were, considering he had been playing the game since early childhood and was a natural, by then rather impressive to say the least. O'Flaherty would come to rely on his high profile, as well as his 'high' connections in the coming years as war broke out in Europe and Italy aligned itself with Hitler's Germany and its policy of discriminating against minority groups. His connections would give him the power and influence to make a difference to the lives of thousands of innocent people when the time came, whilst his high profile made the German and Italian authorities slow to move against him.</p>
           <p class="mb-4">In the autumn of 1942, the Germans and Italians started to crack down on prominent figures they viewed as being hostile to their goals. As their policies became more and more extreme, many people started to become alarmed by fascist propaganda. The German and Italian governments were not interested in justice, they were aligned on an ideological level and started to execute their policy of ethnically cleansing Italy of the so-called 'unwanted': Jews, blacks, gypsies and so on. O'Flaherty, on the other hand, having socialised with many prominent Jews throughout his time in Italy, did not adhere to the Nazi ideology, and it was then that he started to act, protecting innocent Jews and other victims of injustice, and keeping them away from the claws of the Italian and German police, whose orders were to ship them to concentration camps.</p>
           <p class="mb-4">O'Flaherty used his old college and indeed his own official residence as hiding places for the people he was trying to protect. As the situation got more and more desperate, and the numbers of people threatened grew, he even turned to using monasteries and convents as hideouts, calling in favours from old friends in these places who, by agreeing to house the 'unwanted', were not just risking a reprimand from the fascists had they been caught but were endangering their own lives by being party to O'Flaherty's campaign. In the summer of 1943, O'Flaherty extended his efforts to include helping escaped British prisoners-of-war and shot-down allied airmen. Calling once again on his contacts, he developed a network of apartments in which to house them until their safe return to Britain could be arranged.</p>
+          <p class="mb-4">Throughout the war, O'Flaherty’s network is said to have helped more than 6,500 people, including Jews, allied soldiers and other refugees, evade capture. After the war, he was recognised for his bravery. He was awarded the highest honour, Commander of the Order of the British Empire, and received the US Medal of Freedom. His story inspired the 1983 film, The Scarlet and the Black, starring Gregory Peck.</p>
+          <p class="mb-4">This incredible man, who risked his life daily to save others, would return to Ireland in 1960. He died in Cahersiveen in 1963. He is remembered as a hero who stood up to tyranny and saved thousands from the horrors of the Holocaust.</p>
         `,
       },
       questions: [
@@ -135,14 +137,14 @@ export const demoTest1Data: DemoTest = {
           prompt: 'Questions 19-26: Complete the summary below. Choose NO MORE THAN TWO WORDS from the text for each answer.',
           passage: `Hugh O'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19)__________. In 1922, he moved to Rome to continue his studies. After being (20)__________, he stayed on to complete his doctorates. He was a very able diplomat and also a talented (21)__________. He used his connections to help people when war broke out. In 1942, he started hiding Jews and other 'unwanted' people to protect them from the (22)__________ and German police. He used his old college and official residence as (23)__________. He also used monasteries and convents. In 1943, he started helping escaped (24)__________ and allied airmen. He set up a network of (25)__________ to hide them. He was known as the Scarlet Pimpernel of the (26)__________.`,
           sentences: [
-              'Hugh O\'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19)__________.',
-              'In 1922, he moved to Rome to continue his studies. After being (20)__________, he stayed on to complete his doctorates.',
-              'He was a very able diplomat and also a talented (21)__________.',
-              'He used his connections to help people when war broke out. In 1942, he started hiding Jews and other \'unwanted\' people to protect them from the (22)__________ and German police.',
-              'He used his old college and official residence as (23)__________.',
-              'He also used monasteries and convents. In 1943, he started helping escaped (24)__________ and allied airmen.',
-              'He set up a network of (25)__________ to hide them.',
-              'He was known as the Scarlet Pimpernel of the (26)__________.'
+            'Hugh O\'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19).',
+            'In 1922, he moved to Rome to continue his studies. After being (20), he stayed on to complete his doctorates.',
+            'He was a very able diplomat and also a talented (21).',
+            'He used his connections to help people when war broke out. In 1942, he started hiding Jews and other \'unwanted\' people to protect them from the (22) and German police.',
+            'He used his old college and official residence as (23).',
+            'He also used monasteries and convents. In 1943, he started helping escaped (24) and allied airmen.',
+            'He set up a network of (25) to hide them.',
+            'He was known as the Scarlet Pimpernel of the (26).'
           ],
           answer: ['Limerick', 'ordained', 'golfer', 'Italian', 'hiding places', 'prisoners-of-war', 'apartments', 'Vatican'],
           rationale: 'Each blank is filled with words taken directly from the passage as instructed.'
@@ -169,7 +171,7 @@ export const demoTest1Data: DemoTest = {
             <p class="mb-4">The shape of a snowflake is determined by the atmospheric conditions present at the time of its formation, specifically temperature and humidity. Between 0 and -3 degrees Celsius, thin flat crystals called planar crystals grow. From -3 to 8, the crystals form needles or prisms with pencil-like shapes. The shape then reverts back to plate-like until after 22 degrees Celsius when column-like structures (needles and prisms, etc.) begin to form again. At temperatures of 22 degrees and below, as well as the column-like structures, more complex growth patterns also form.</p>
             
             <h3 class="font-bold text-lg mb-4">Snowfall in the British Isles</h3>
-            <p class="mb-4">Snowfall occurs frequently in the U.K., but the quantities are typically small and it seldom persists for very long. In recent years, a trend towards milder, wetter winters has been developing, though the 2010/11, 2011/12 and 2012/13 winters seem to have bucked the trend and, indeed, represent the longest period of cold winters in the U.K. since the 1960s. This may be a blip, but it could also be the beginning of a new cycle of colder winters. Either way, it is a reminder that the weather is an unpredictable beast.</p>
+            <p class="mb-4">Snowfall occurs frequently in the U.K., but the quantities are typically small and it seldom persists for very long. In recent years, a trend towards milder, wetter winters has been developing, though the 2010/11, 2011/12 and 2012/13 winters seem to have bucked the trend and, indeed, represent the longest period of cold winters in the U.K. since the 1960s. This may be a blip, but it could also be the beginning of a new cycle of colder winters. Either way, it is a reminder that the weather is an unpredictable beast. While global warming might suggest a long-term decrease in snowfall, short-term variations and other climatic factors, such as changes in the jet stream, can lead to periods of intense cold and snow. The science is complex and predictions remain a challenge for meteorologists.</p>
         `,
       },
       questions: [
@@ -208,11 +210,11 @@ export const demoTest1Data: DemoTest = {
             type: 'Fill-in-the-blanks',
             prompt: 'Questions 36-40: Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer.',
             sentences: [
-              'The band of precipitation associated with the (36)__________ of an extratropical cyclone is often extensive.',
-              'Warm moist air condenses to form (37)__________ clouds during lake-effect snow.',
-              'For snow crystals to form, an (38)__________ is sometimes needed.',
-              'Ice crystals appear white because of (39)__________ of light.',
-              'Between -3 and -8 degrees Celsius, snowflakes form shapes like (40)__________.'
+              'The band of precipitation associated with the (36) of an extratropical cyclone is often extensive.',
+              'Warm moist air condenses to form (37) clouds during lake-effect snow.',
+              'For snow crystals to form, an (38) is sometimes needed.',
+              'Ice crystals appear white because of (39) of light.',
+              'Between -3 and -8 degrees Celsius, snowflakes form shapes like (40).'
             ],
             answer: ['warm front', 'vertically oriented', 'aerosol particle', 'diffuse reflection', 'needles or prisms'],
             rationale: 'Answers are taken directly from the passage as per the word limit.'
