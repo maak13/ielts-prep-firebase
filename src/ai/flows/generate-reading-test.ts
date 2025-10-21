@@ -39,12 +39,11 @@ const ReadingTestQuestionSchema = z.object({
 
 const GenerateReadingTestOutputSchema = z.object({
   questions: z.array(ReadingTestQuestionSchema).describe('The generated reading test questions.'),
-  passage: z.string().describe('The reading passage for the test.'),
 });
 export type GenerateReadingTestOutput = z.infer<typeof GenerateReadingTestOutputSchema>;
 
-export async function generateReadingTest(input: GenerateReadingTestInput): Promise<GenerateReadingTestOutput> {
-  return generateReadingTestFlow(input);
+export async function generateQuestionsOnly(input: GenerateReadingTestInput): Promise<GenerateReadingTestOutput> {
+  return generateQuestionsOnlyFlow(input);
 }
 
 const mcqOutputShape = {
@@ -69,18 +68,17 @@ const outputFormat = JSON.stringify(
     questions: [
         mcqOutputShape,
         otherQuestionOutputShape,
-    ],
-    passage: 'The full reading passage text goes here.',
+    ]
   },
   null,
   2
 );
 
-const generateReadingTestPrompt = ai.definePrompt({
-  name: 'generateReadingTestPrompt',
+const generateQuestionsOnlyPrompt = ai.definePrompt({
+  name: 'generateQuestionsOnlyPrompt',
   input: {schema: GenerateReadingTestInputSchema},
   output: {schema: GenerateReadingTestOutputSchema},
-  prompt: `You are an expert IELTS test generator. Your job is to generate a reading practice test based on the provided content. You must also return the original content as the 'passage'.
+  prompt: `You are an expert IELTS test generator. Your job is to generate a reading practice test based on the provided content.
 
 Content: {{{content}}}
 Question Types: {{#each questionTypes}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
@@ -92,43 +90,23 @@ Generate a reading practice test with the specified number of questions, questio
 
 IMPORTANT: For MCQs, the 'question' field should contain ONLY the question text. The options should be an array of strings in the 'options' field. The 'answer' field should be only the letter of the correct option (A, B, C, etc.).
 
-Output the questions and the original passage in the following JSON format. Refer to the shapes below for how to format different question types:
+Output ONLY the questions in the following JSON format. Refer to the shapes below for how to format different question types:
 {{{outputFormat}}}
 `,
 });
 
-function isUrl(str: string): boolean {
-  try {
-    new URL(str);
-    return true;
-  } catch (error) {
-    return false;
-  }
-}
 
-const generateReadingTestFlow = ai.defineFlow(
+const generateQuestionsOnlyFlow = ai.defineFlow(
   {
-    name: 'generateReadingTestFlow',
+    name: 'generateQuestionsOnlyFlow',
     inputSchema: GenerateReadingTestInputSchema,
     outputSchema: GenerateReadingTestOutputSchema,
   },
   async input => {
-    let passageContent = input.content;
-
-    if (isUrl(passageContent)) {
-      try {
-        passageContent = await loadFromUrl(passageContent);
-      } catch (error) {
-        console.error(`Failed to load content from URL: ${input.content}`, error);
-        throw new Error(`Could not fetch article from the provided URL. Please check if the URL is correct and public.`);
-      }
-    }
-    
-    const {output} = await generateReadingTestPrompt({...input, content: passageContent, outputFormat});
+    const {output} = await generateQuestionsOnlyPrompt({...input, outputFormat});
     if (!output) {
-      throw new Error('Failed to generate reading test.');
+      throw new Error('Failed to generate reading test questions.');
     }
-    // Ensure the passage is the original content
-    return {...output, passage: passageContent};
+    return output;
   }
 );

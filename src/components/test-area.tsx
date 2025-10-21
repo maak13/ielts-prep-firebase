@@ -10,7 +10,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form';
-import { Timer } from 'lucide-react';
+import { Timer, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 type TestAreaProps = {
@@ -61,6 +61,7 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
   const form = useForm();
   const [time, setTime] = useState(testData.timeLimit * 60);
   const startTime = useRef(Date.now());
+  const areQuestionsLoading = testData.questions.length === 0;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -100,7 +101,7 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
         <div className="flex justify-between items-center mb-6 flex-shrink-0">
           <div className="flex items-center gap-4">
             <h1 className="font-headline text-3xl">IELTS Practice Test</h1>
-            <Badge variant="outline">{testData.questions.length} Questions</Badge>
+            {!areQuestionsLoading && <Badge variant="outline">{testData.questions.length} Questions</Badge>}
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 p-2 rounded-lg bg-secondary">
@@ -109,7 +110,7 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
                 {formatTime(time)}
               </span>
             </div>
-            <Button type="submit" size="lg">
+            <Button type="submit" size="lg" disabled={areQuestionsLoading}>
               Submit Test
             </Button>
           </div>
@@ -137,84 +138,94 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
             <h2 className="text-2xl font-semibold font-headline mb-4 flex-shrink-0">
               Questions
             </h2>
-            <ScrollArea className="h-full w-full pr-4">
-              <div className="space-y-6">
-                {testData.questions.map((q, index) => (
-                  <Card key={index}>
-                    <CardContent className="p-6">
-                      <FormField
-                        control={form.control}
-                        name={String(index)}
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-lg font-semibold">{`Question ${
-                              index + 1
-                            }`}</FormLabel>
+             {areQuestionsLoading ? (
+               <div className="flex h-full items-center justify-center rounded-lg border-2 border-dashed bg-card">
+                    <div className="flex flex-col items-center justify-center text-center">
+                        <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
+                        <p className="text-lg text-muted-foreground font-semibold">Generating questions...</p>
+                        <p className="text-sm text-muted-foreground">The passage is ready. The AI is now creating your test.</p>
+                    </div>
+               </div>
+             ) : (
+                <ScrollArea className="h-full w-full pr-4">
+                  <div className="space-y-6">
+                    {testData.questions.map((q, index) => (
+                      <Card key={index}>
+                        <CardContent className="p-6">
+                          <FormField
+                            control={form.control}
+                            name={String(index)}
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel className="text-lg font-semibold">{`Question ${
+                                  index + 1
+                                }`}</FormLabel>
 
-                            <FormControl>
-                              {q.questionType === 'True/False/Not Given' ? (
-                                <>
-                                  <p className="mb-4 text-base">{q.question}</p>
-                                  <RadioGroup
-                                    onValueChange={field.onChange}
-                                    defaultValue={field.value}
-                                    className="flex gap-4"
-                                  >
-                                    <FormItem className="flex items-center space-x-2">
-                                      <RadioGroupItem
-                                        value="True"
-                                        id={`q${index}-true`}
+                                <FormControl>
+                                  {q.questionType === 'True/False/Not Given' ? (
+                                    <>
+                                      <p className="mb-4 text-base">{q.question}</p>
+                                      <RadioGroup
+                                        onValueChange={field.onChange}
+                                        defaultValue={field.value}
+                                        className="flex gap-4"
+                                      >
+                                        <FormItem className="flex items-center space-x-2">
+                                          <RadioGroupItem
+                                            value="True"
+                                            id={`q${index}-true`}
+                                          />
+                                          <Label htmlFor={`q${index}-true`}>
+                                            True
+                                          </Label>
+                                        </FormItem>
+                                        <FormItem className="flex items-center space-x-2">
+                                          <RadioGroupItem
+                                            value="False"
+                                            id={`q${index}-false`}
+                                          />
+                                          <Label htmlFor={`q${index}-false`}>
+                                            False
+                                          </Label>
+                                        </FormItem>
+                                        <FormItem className="flex items-center space-x-2">
+                                          <RadioGroupItem
+                                            value="Not Given"
+                                            id={`q${index}-notgiven`}
+                                          />
+                                          <Label htmlFor={`q${index}-notgiven`}>
+                                            Not Given
+                                          </Label>
+                                        </FormItem>
+                                      </RadioGroup>
+                                    </>
+                                  ) : q.questionType === 'MCQs' ? (
+                                    <McqOptions
+                                      question={q}
+                                      field={field}
+                                      index={index}
+                                    />
+                                  ) : (
+                                    <>
+                                      <p className="mb-4 text-base">
+                                        {q.question}
+                                      </p>
+                                      <Textarea
+                                        {...field}
+                                        placeholder="Your answer"
                                       />
-                                      <Label htmlFor={`q${index}-true`}>
-                                        True
-                                      </Label>
-                                    </FormItem>
-                                    <FormItem className="flex items-center space-x-2">
-                                      <RadioGroupItem
-                                        value="False"
-                                        id={`q${index}-false`}
-                                      />
-                                      <Label htmlFor={`q${index}-false`}>
-                                        False
-                                      </Label>
-                                    </FormItem>
-                                    <FormItem className="flex items-center space-x-2">
-                                      <RadioGroupItem
-                                        value="Not Given"
-                                        id={`q${index}-notgiven`}
-                                      />
-                                      <Label htmlFor={`q${index}-notgiven`}>
-                                        Not Given
-                                      </Label>
-                                    </FormItem>
-                                  </RadioGroup>
-                                </>
-                              ) : q.questionType === 'MCQs' ? (
-                                <McqOptions
-                                  question={q}
-                                  field={field}
-                                  index={index}
-                                />
-                              ) : (
-                                <>
-                                  <p className="mb-4 text-base">
-                                    {q.question}
-                                  </p>
-                                  <Textarea
-                                    {...field}
-                                    placeholder="Your answer"
-                                  />
-                                </>
-                              )}
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </ScrollArea>
+                                    </>
+                                  )}
+                                </FormControl>
+                              </FormItem>
+                            )}
+                          />
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </ScrollArea>
+             )}
           </div>
         </div>
       </form>
