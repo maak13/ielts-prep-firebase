@@ -19,7 +19,7 @@ export async function loadFromUrl(url: string): Promise<string> {
     const $ = cheerio.load(html);
 
     // Remove elements that are typically not part of the main content
-    $('script, style, nav, header, footer, aside, .sidebar, .ad, .advertisement, .ad-container, .related-posts, .comments, .cookie-banner').remove();
+    $('script, style, nav, header, footer, aside, .sidebar, .ad, .advertisement, .ad-container, .related-posts, .comments, .cookie-banner, noscript').remove();
 
     // Find the best candidate for the main content
     let mainContent;
@@ -36,17 +36,18 @@ export async function loadFromUrl(url: string): Promise<string> {
         mainContent = $('body');
     }
     
-    // Extract text from paragraphs and headers to maintain some structure
+    // Extract text only from paragraphs to maintain structure and exclude headers/noise
     const textBlocks: string[] = [];
-    mainContent.find('h1, h2, h3, h4, h5, h6, p').each((i, el) => {
+    mainContent.find('p').each((i, el) => {
         const text = $(el).text().trim();
-        if (text) {
+        // Filter out very short lines which are likely not real paragraphs (e.g., bylines, captions)
+        if (text && text.length > 25) {
             textBlocks.push(text);
         }
     });
 
     if (textBlocks.length === 0) {
-        // If no paragraphs or headers were found, fall back to the raw text of the container
+        // If no paragraphs were found, fall back to the raw text of the container
         return mainContent.text().replace(/\s\s+/g, ' ').trim();
     }
     
