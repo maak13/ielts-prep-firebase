@@ -13,11 +13,10 @@ import { Loader2 } from 'lucide-react';
 import type { z } from 'zod';
 import type { formSchema } from '@/components/test-generation-form';
 import { useFirebase } from '@/firebase';
-
-type View = 'form' | 'loading' | 'test' | 'results';
+import { useDashboard } from './dashboard-context';
 
 export default function DashboardPage() {
-  const [view, setView] = useState<View>('form');
+  const { view, setView } = useDashboard();
   const [testData, setTestData] = useState<Test | null>(null);
   const [userAnswers, setUserAnswers] = useState<UserAnswers>({});
   const [score, setScore] = useState<number>(0);
@@ -33,6 +32,14 @@ export default function DashboardPage() {
       router.push('/login');
     }
   }, [user, isUserLoading, router]);
+  
+  // Reset to form view when component unmounts or user navigates away
+  useEffect(() => {
+    return () => {
+      setView('form');
+    }
+  }, [setView]);
+
 
   const onGenerateTest = async (values: z.infer<typeof formSchema>) => {
     setIsLoadingPassage(true);
@@ -88,7 +95,14 @@ export default function DashboardPage() {
         const correctAnswer = q.answer;
         const userAnswer = answers[index];
 
-        if (
+        if (Array.isArray(correctAnswer)) {
+            if (typeof userAnswer === 'object' && userAnswer !== null) {
+                const userAnswersArray = Object.values(userAnswer).map(u => u.trim().toLowerCase());
+                if(correctAnswer.every((ans, i) => ans.trim().toLowerCase() === userAnswersArray[i])) {
+                    correctAnswers++;
+                }
+            }
+        } else if (
           typeof correctAnswer === 'string' &&
           typeof userAnswer === 'string' &&
           correctAnswer.trim().toLowerCase() === userAnswer.trim().toLowerCase()
@@ -106,7 +120,7 @@ export default function DashboardPage() {
 
       setTimeout(() => setView('results'), 500); // Simulate processing
     },
-    [testData]
+    [testData, setView]
   );
   
   const onStartNewTest = () => {
@@ -126,37 +140,49 @@ export default function DashboardPage() {
     );
   }
 
+  const renderContent = () => {
+      switch (view) {
+        case 'form':
+          return <TestGenerationForm onGenerate={onGenerateTest} />;
+        case 'loading':
+            return (
+                <div className="flex flex-col items-center justify-center text-center h-96">
+                <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
+                <p className="text-lg text-muted-foreground font-semibold">
+                    {isLoadingPassage ? 'Fetching and preparing your reading passage...' : 'Generating your test...'}
+                </p>
+                <p className="text-sm text-muted-foreground">This may take a moment.</p>
+                </div>
+            );
+        case 'test':
+          return testData && <TestArea testData={testData} onSubmit={onSubmitTest} />;
+        case 'results':
+            return testData && (
+                <TestResults
+                testData={testData}
+                userAnswers={userAnswers}
+                score={score}
+                timeTaken={timeTaken}
+                onStartNewTest={onStartNewTest}
+                />
+            );
+        default:
+            return <TestGenerationForm onGenerate={onGenerateTest} />;
+      }
+  }
+
   return (
-    <div className="flex flex-col min-h-screen bg-secondary">
-      <main className="flex-grow container mx-auto px-4 py-8 md:py-12">
+    <div className={`flex flex-col min-h-screen ${view === 'test' ? 'bg-background' : 'bg-secondary'}`}>
+      <main className={`flex-grow container mx-auto px-4 ${view === 'test' ? 'py-4 md:py-8' : 'py-8 md:py-12'}`}>
         <div className="max-w-7xl mx-auto">
-          {view === 'form' && <TestGenerationForm onGenerate={onGenerateTest} />}
-          {view === 'loading' && (
-            <div className="flex flex-col items-center justify-center text-center h-96">
-              <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
-              <p className="text-lg text-muted-foreground font-semibold">
-                {isLoadingPassage ? 'Fetching and preparing your reading passage...' : 'Generating your test...'}
-              </p>
-              <p className="text-sm text-muted-foreground">This may take a moment.</p>
-            </div>
-          )}
-          {view === 'test' && testData && (
-            <TestArea testData={testData} onSubmit={onSubmitTest} />
-          )}
-          {view === 'results' && testData && (
-            <TestResults
-              testData={testData}
-              userAnswers={userAnswers}
-              score={score}
-              timeTaken={timeTaken}
-              onStartNewTest={onStartNewTest}
-            />
-          )}
+          {renderContent()}
         </div>
       </main>
-      <footer className="py-4 text-center text-sm text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} IELTSPrepAI. All rights reserved.</p>
-      </footer>
+      {view !== 'test' && (
+        <footer className="py-4 text-center text-sm text-muted-foreground">
+            <p>&copy; {new Date().getFullYear()} IELTSPrepAI. All rights reserved.</p>
+        </footer>
+      )}
     </div>
   );
 }
