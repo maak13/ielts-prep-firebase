@@ -117,7 +117,7 @@ function QuestionRenderer({ question, index, control }: { question: Question, in
     const itemsToMatch = question.question.split('\n').filter(s => s.trim() !== '');
     return (
       <div className="space-y-4">
-        <p className="mb-4 whitespace-pre-wrap font-medium">{question.question}</p>
+        <p className="mb-4 whitespace-pre-wrap font-medium">{question.instruction}</p>
         {question.options && (
             <Card className="p-4 mb-4 bg-muted text-sm">
                 <p className="font-semibold">Options</p>
@@ -161,7 +161,8 @@ function QuestionRenderer({ question, index, control }: { question: Question, in
     const numBlanks = Array.isArray(question.answer) ? question.answer.length : 1;
      return (
         <div className="space-y-4">
-            <p className="mb-4 whitespace-pre-wrap font-medium">{question.question}</p>
+            <p className="mb-4 whitespace-pre-wrap font-medium">{question.instruction}</p>
+            {question.question && <div className="p-4 bg-muted rounded-md mb-4" dangerouslySetInnerHTML={{ __html: question.question.replace(/\(\d+\)/g, (match) => `<strong>${match}</strong>`) }} />}
             {Array.from({ length: numBlanks }).map((_, blankIndex) => (
                  <FormField
                     key={blankIndex}
@@ -298,10 +299,7 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
                     {testData.questions.map((q, index) => (
                       <Card key={index}>
                         <CardContent className="p-6">
-                          <FormLabel className="text-lg font-semibold">{`Question ${
-                              index + 1
-                            }`}</FormLabel>
-                            <p className="text-sm text-muted-foreground mb-4">{q.instruction}</p>
+                           <FormLabel className="text-lg font-semibold">{`Question ${index + 1}`}</FormLabel>
                            <QuestionRenderer question={q} index={index} control={form.control} />
                         </CardContent>
                       </Card>
