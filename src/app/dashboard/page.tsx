@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import type { Test, UserAnswers } from '@/lib/types';
@@ -27,11 +27,9 @@ export default function DashboardPage() {
   const { user, isUserLoading } = useFirebase();
   const router = useRouter();
 
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      router.push('/login');
-    }
-  }, [user, isUserLoading, router]);
+  if (!isUserLoading && !user) {
+    router.push('/login');
+  }
 
   const onGenerateTest = async (values: z.infer<typeof formSchema>) => {
     setIsGenerating(true);
@@ -64,6 +62,7 @@ export default function DashboardPage() {
       if (!testData || testData.questions.length === 0) return;
 
       setView('loading');
+      setIsGenerating(false); // Make sure loading text is 'Calculating results...'
 
       let correctAnswers = 0;
       testData.questions.forEach((q, index) => {
