@@ -37,12 +37,10 @@ export default function DemoTestPage() {
     );
   }
 
-  const handleSubmit = (answers: Record<string, string>, timeTaken: number) => {
-    // This is a placeholder for submit logic.
-    // You could navigate to a results page here.
-    console.log('Test submitted!', { answers, timeTaken });
-    alert('Test submitted! Check the console for your answers.');
-    router.push('/dashboard/practice');
+  const handleSubmit = (answers: Record<string, any>, timeTaken: number) => {
+    // Store results in session storage to pass to results page
+    sessionStorage.setItem('demoTestResults', JSON.stringify({ answers, timeTaken, testId }));
+    router.push(`/dashboard/practice/${testId}/results`);
   };
 
   return <DemoTestArea testData={testData} onSubmit={handleSubmit} />;

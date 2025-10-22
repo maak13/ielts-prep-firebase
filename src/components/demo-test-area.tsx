@@ -19,19 +19,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import Image from 'next/image';
 import { Input } from '@/components/ui/input';
 
 type DemoTestAreaProps = {
   testData: DemoTest;
-  onSubmit: (answers: Record<string, string>, timeTaken: number) => void;
+  onSubmit: (answers: Record<string, any>, timeTaken: number) => void;
 };
 
-const getPlaceholderImage = (id?: string) => {
-    if (!id) return null;
-    return PlaceHolderImages.find(img => img.id === id) || null;
-}
 
 function QuestionRenderer({ question, control }: { question: DemoQuestion; control: any }) {
   const renderInput = (field: any) => {
@@ -39,11 +33,13 @@ function QuestionRenderer({ question, control }: { question: DemoQuestion; contr
       case 'True/False/Not Given':
         return (
           <>
-            <p className="mb-4 text-base">{question.prompt}</p>
+            <p className="mb-4 text-base font-medium">{question.prompt}</p>
             <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-4">
               {['True', 'False', 'Not Given'].map(option => (
                 <FormItem key={option} className="flex items-center space-x-2">
-                  <RadioGroupItem value={option} id={`${question.id}-${option}`} />
+                  <FormControl>
+                    <RadioGroupItem value={option} id={`${question.id}-${option}`} />
+                  </FormControl>
                   <Label htmlFor={`${question.id}-${option}`}>{option}</Label>
                 </FormItem>
               ))}
@@ -53,19 +49,21 @@ function QuestionRenderer({ question, control }: { question: DemoQuestion; contr
       case 'Short-answer':
         return (
           <>
-            <p className="mb-4 text-base">{question.prompt}</p>
-            <Textarea {...field} placeholder="Your answer" />
+            <p className="mb-4 text-base font-medium">{question.prompt}</p>
+            <FormControl>
+                <Textarea {...field} placeholder="Your answer" />
+            </FormControl>
           </>
         );
       case 'MatchingTable':
         return (
           <div className="space-y-4">
-            <p className="mb-4 text-base">{question.prompt}</p>
+            <p className="mb-4 text-base font-medium">{question.prompt}</p>
             {question.table?.statements.map((statement, index) => (
               <FormField
                 key={`${question.id}-statement-${index}`}
                 control={control}
-                name={`${question.id}[${index}]`}
+                name={`${question.id}.${index}`}
                 render={({ field: statementField }) => (
                   <FormItem className="grid grid-cols-2 gap-4 items-center">
                     <FormLabel>{statement}</FormLabel>
@@ -88,20 +86,23 @@ function QuestionRenderer({ question, control }: { question: DemoQuestion; contr
           </div>
         );
        case 'Fill-in-the-blanks':
+          const blankCount = question.answer.length;
           return (
             <div>
-              <p className="mb-4 text-base">{question.prompt}</p>
-              {question.passage && <div dangerouslySetInnerHTML={{ __html: question.passage }} className="mb-4 space-y-2" />}
-               {question.sentences?.map((sentence, index) => {
-                  const qNum = (question.id === 'q3-36-40') ? 36 + index : 19 + index;
+              <p className="mb-4 text-base font-medium">{question.prompt}</p>
+              {question.passage && <div dangerouslySetInnerHTML={{ __html: question.passage }} className="mb-4 space-y-2 p-4 bg-muted rounded-md" />}
+               {[...Array(blankCount)].map((_, index) => {
+                  const qNumMatch = question.sentences?.[index]?.match(/\((\d+)\)/);
+                  const qNum = qNumMatch ? qNumMatch[1] : (question.id.includes('36-40') ? 36+index : 19+index);
+
                   return (
                     <FormField
                       key={`${question.id}-sentence-${index}`}
                       control={control}
-                      name={`${question.id}[${index}]`}
+                      name={`${question.id}.${index}`}
                       render={({ field }) => (
                         <FormItem className="mb-4">
-                          <FormLabel>{sentence.replace(`(${qNum})`, `(${qNum}) _____`)}</FormLabel>
+                          <FormLabel>{`(${qNum})`}</FormLabel>
                           <FormControl>
                             <Input {...field} placeholder={`Answer for (${qNum})`} />
                           </FormControl>
@@ -137,8 +138,6 @@ export function DemoTestArea({ testData, onSubmit }: DemoTestAreaProps) {
   const startTime = useRef(Date.now());
 
   const currentPart = testData.parts.find(p => p.id === activePart)!;
-  const passageImage = getPlaceholderImage(currentPart.passage.imageId);
-
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -185,18 +184,6 @@ export function DemoTestArea({ testData, onSubmit }: DemoTestAreaProps) {
             <Card className="flex-grow overflow-hidden">
                 <ScrollArea className="h-full">
                     <CardContent className="p-6">
-                        {passageImage && (
-                          <div className="mb-4">
-                              <Image 
-                                  src={passageImage.imageUrl} 
-                                  alt={passageImage.description} 
-                                  width={800} 
-                                  height={400} 
-                                  className="w-full h-auto rounded-lg object-cover"
-                                  data-ai-hint={passageImage.imageHint}
-                              />
-                          </div>
-                        )}
                         <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: currentPart.passage.content }} />
                     </CardContent>
                 </ScrollArea>
@@ -210,8 +197,11 @@ export function DemoTestArea({ testData, onSubmit }: DemoTestAreaProps) {
                 <ScrollArea className="h-full">
                     <CardContent className="p-6">
                         <form className="space-y-8">
-                        {currentPart.questions.map(q => (
+                        {currentPart.questions.map((q, index) => (
                             <Card key={q.id} className="p-4">
+                                <h3 className="font-semibold mb-4 text-lg">
+                                  {q.type.includes('blanks') || q.type.includes('Table') ? `Questions ${q.prompt.match(/\d+-\d+/)?.[0]}` : `Question ${q.prompt.match(/\d+/)?.[0]}`}
+                                </h3>
                                <QuestionRenderer question={q} control={form.control} />
                             </Card>
                         ))}
@@ -239,5 +229,3 @@ export function DemoTestArea({ testData, onSubmit }: DemoTestAreaProps) {
     </FormProvider>
   );
 }
-
-    
