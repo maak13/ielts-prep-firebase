@@ -154,7 +154,6 @@ export const demoTest1Data: DemoTest = {
       title: 'Part 3',
       passage: {
         title: 'All you need to know about snow',
-        imageId: 'all-about-snow',
         content: `
             <h3 class="font-bold text-lg mb-4">Types of Snowfall</h3>
             <p class="mb-4">Snow is typically the product of weather conditions in which an extratropical cyclone has formed. Extratropical cyclones bring extremely hazardous weather, such as high winds and heavy rain or snow, and are often referred to as windstorms in Europe. The band of precipitation associated with their warm front is often very extensive. When the warm front and cold front collide, snow can result on the poleward side of the precipitation band; that is, on the northern side in the Northern Hemisphere and on the southern side in the Southern Hemisphere.</p>
