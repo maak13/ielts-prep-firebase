@@ -86,31 +86,39 @@ function QuestionRenderer({ question, control }: { question: DemoQuestion; contr
           </div>
         );
        case 'Fill-in-the-blanks':
-          const blankCount = Array.isArray(question.answer) ? question.answer.length : 0;
+          const passageParts = question.passage?.split(/(\(\d+\))/g).filter(part => part);
+          let blankIndex = -1;
+
           return (
             <div>
               <p className="mb-4 text-base font-medium">{question.prompt}</p>
-              {question.passage && <div dangerouslySetInnerHTML={{ __html: question.passage }} className="mb-4 space-y-2 p-4 bg-muted rounded-md" />}
-               {[...Array(blankCount)].map((_, index) => {
-                  const qNumMatch = question.passage?.match(/\((\d+)\)/g);
-                  const qNum = qNumMatch && qNumMatch[index] ? qNumMatch[index].replace(/\D/g, '') : index + 1;
-
+              <div className="mb-4 space-y-4 p-4 bg-muted rounded-md">
+                {passageParts?.map((part, index) => {
+                  if (/\(\d+\)/.test(part)) {
+                    blankIndex++;
+                    const qNum = part.replace(/\D/g, '');
+                    const currentBlankIndex = blankIndex;
+                    return (
+                       <FormField
+                        key={`${question.id}-blank-${currentBlankIndex}`}
+                        control={control}
+                        name={`${question.id}.${currentBlankIndex}`}
+                        render={({ field }) => (
+                          <FormItem className="flex items-center gap-2">
+                            <FormLabel className="font-semibold">{part}</FormLabel>
+                            <FormControl>
+                              <Input {...field} placeholder={`Answer for ${part}`} className="max-w-xs" />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    );
+                  }
                   return (
-                    <FormField
-                      key={`${question.id}-blank-${index}`}
-                      control={control}
-                      name={`${question.id}.${index}`}
-                      render={({ field }) => (
-                        <FormItem className="mb-4">
-                          <FormLabel>{`(${qNum})`}</FormLabel>
-                          <FormControl>
-                            <Input {...field} placeholder={`Answer for (${qNum})`} />
-                          </FormControl>
-                        </FormItem>
-                      )}
-                    />
-                  )
-               })}
+                    <div key={index} dangerouslySetInnerHTML={{ __html: part.trim() }} />
+                  );
+                })}
+              </div>
             </div>
           );
       default:
@@ -229,5 +237,3 @@ export function DemoTestArea({ testData, onSubmit }: DemoTestAreaProps) {
     </FormProvider>
   );
 }
-
-    
