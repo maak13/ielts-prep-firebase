@@ -32,14 +32,6 @@ export default function DashboardPage() {
       router.push('/login');
     }
   }, [user, isUserLoading, router]);
-  
-  // Reset to form view when component unmounts or user navigates away
-  useEffect(() => {
-    return () => {
-      setView('form');
-    }
-  }, [setView]);
-
 
   const onGenerateTest = async (values: z.infer<typeof formSchema>) => {
     setIsGenerating(true);
