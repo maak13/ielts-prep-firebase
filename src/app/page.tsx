@@ -231,7 +231,7 @@ export default function LandingPage() {
               </Card>
 
               <Card className="p-8 text-left relative flex flex-col h-full">
-                <div className="absolute top-0 right-4 -mt-4 bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold rounded-full">Limited Time Offer</div>
+                <div className="absolute top-0 right-4 -mt-4 bg-green-500 text-white px-3 py-1 text-sm font-semibold rounded-full">Limited Time Offer</div>
                 <h3 className="text-2xl font-bold font-headline text-gray-900">Monthly</h3>
                 <p className="text-gray-500">Flexible monthly access</p>
                 <div className="flex items-baseline gap-x-2 mt-4">
@@ -239,7 +239,7 @@ export default function LandingPage() {
                   <p className="text-2xl font-bold text-gray-400 line-through">$10</p>
                 </div>
                 <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 full demo, 4 demo coming...</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 full demo (4 demo coming...)</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>30 generations per month</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Save generated tests (unlimited saved sets within allowance)</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>See rationales and citation spans for every question</li>
