@@ -32,22 +32,9 @@ export default function LoginPage() {
         const user = result.user;
         const additionalInfo = getAdditionalUserInfo(result);
 
-        if (additionalInfo?.isNewUser) {
-          // Create a new user document in Firestore
-          const userRef = doc(firestore, 'users', user.uid);
-          const creditsResetDate = new Date();
-          creditsResetDate.setMonth(creditsResetDate.getMonth() + 1);
-
-          await setDoc(userRef, {
-            id: user.uid,
-            email: user.email,
-            creationDate: serverTimestamp(),
-            subscriptionPlan: 'free',
-            testCredits: 2, // Free plan starts with 2 credits
-            creditsResetDate: creditsResetDate,
-          });
-        }
-        // The useEffect will handle the redirect
+        // In a real app, you'd check if the user is new and create a profile.
+        // For now, we assume a profile exists or is not needed for basic login.
+        // The useEffect will handle the redirect.
       } catch (error) {
         console.error('Error during sign-in:', error);
       }

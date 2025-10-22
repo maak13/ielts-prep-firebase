@@ -19,29 +19,12 @@
           "type": "string",
           "description": "Date and time when the user account was created.",
           "format": "date-time"
-        },
-        "subscriptionPlan": {
-            "type": "string",
-            "description": "The user's current subscription plan.",
-            "enum": ["free", "pro"]
-        },
-        "testCredits": {
-            "type": "number",
-            "description": "The number of test generation credits the user has."
-        },
-        "creditsResetDate": {
-            "type": "string",
-            "description": "The date when the user's credits will reset.",
-            "format": "date-time"
         }
       },
       "required": [
         "id",
         "email",
-        "creationDate",
-        "subscriptionPlan",
-        "testCredits",
-        "creditsResetDate"
+        "creationDate"
       ]
     },
     "PracticeTest": {
