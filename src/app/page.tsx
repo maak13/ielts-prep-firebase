@@ -235,11 +235,10 @@ export default function LandingPage() {
                 <p className="text-gray-500">Flexible monthly access</p>
                 <p className="text-5xl font-bold mt-4 text-gray-900">$10<span className="text-lg font-medium text-gray-400">/month</span></p>
                 <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 full demo tests (each shows full review with rationales + citation spans)</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 full demo, 4 demo coming...</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>30 generations per month</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Save generated tests (unlimited saved sets within allowance)</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>See rationales and citation spans for every question</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Access to exports (PDF) and priority queue (soft priority)</li>
                 </ul>
                 <Button variant="outline" className="mt-8 w-full" asChild><Link href="/login">Start Monthly</Link></Button>
               </Card>
