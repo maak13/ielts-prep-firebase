@@ -54,11 +54,11 @@ export default function LandingPage() {
             <div className="mt-20 md:mt-24">
                <p className="text-base text-gray-500">Trusted by thousands of IELTS students worldwide</p>
                <div className="flex justify-center items-center mt-6 gap-x-4 md:gap-x-6 p-4">
-                 <Image src="https://picsum.photos/seed/face1/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                 <Image src="https://picsum.photos/seed/face2/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                 <Image src="https://picsum.photos/seed/face3/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                 <Image src="https://picsum.photos/seed/face4/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
-                 <Image src="https://picsum.photos/seed/face5/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
+                 <Image src="https://picsum.photos/seed/forest/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="forest trees"/>
+                 <Image src="https://picsum.photos/seed/architecture/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="building architecture"/>
+                 <Image src="https://picsum.photos/seed/plant/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="plant leaf"/>
+                 <Image src="https://picsum.photos/seed/meadow/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="meadow landscape"/>
+                 <Image src="https://picsum.photos/seed/building/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="building abstract"/>
                </div>
              </div>
           </div>
@@ -153,7 +153,7 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-3 gap-8 mt-12 text-left">
               <Card className="bg-white p-6">
                 <div className="flex items-center gap-4 mb-4">
-                  <Image src="https://storage.googleapis.com/studio-images-prod/projects/fa1ff292-05f3-488f-a182-1c25180f681a/generations/4a953e36-7c05-4c07-b24e-b5f76b05e0c5" alt="Headshot of a satisfied user" width={48} height={48} className="rounded-full" data-ai-hint="person face"/>
+                  <Image src="https://picsum.photos/seed/ethan/48/48" alt="Headshot of a satisfied user" width={48} height={48} className="rounded-full" data-ai-hint="person face"/>
                   <div>
                     <p className="font-semibold text-gray-900">Ethan Bennett</p>
                     <p className="text-sm text-gray-500">Tutor</p>
