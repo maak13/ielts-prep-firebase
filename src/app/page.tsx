@@ -54,7 +54,7 @@ export default function LandingPage() {
             <div className="mt-20 md:mt-24">
                <p className="text-base text-gray-500">Trusted by thousands of IELTS students worldwide</p>
                <div className="flex justify-center items-center mt-6 gap-x-4 md:gap-x-6 p-4">
-                 <Image src="https://picsum.photos/seed/forest/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="forest trees"/>
+                 <Image src="https://storage.googleapis.com/studio-images-prod/projects/fa1ff292-05f3-488f-a182-1c25180f681a/generations/a8383f98-963d-4911-90a1-c43912163363" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="person face"/>
                  <Image src="https://picsum.photos/seed/architecture/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="building architecture"/>
                  <Image src="https://picsum.photos/seed/plant/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="plant leaf"/>
                  <Image src="https://picsum.photos/seed/meadow/80/80" alt="User avatar" width={80} height={80} className="rounded-full border-4 border-white shadow-lg" data-ai-hint="meadow landscape"/>
