@@ -86,18 +86,18 @@ function QuestionRenderer({ question, control }: { question: DemoQuestion; contr
           </div>
         );
        case 'Fill-in-the-blanks':
-          const blankCount = question.answer.length;
+          const blankCount = Array.isArray(question.answer) ? question.answer.length : 0;
           return (
             <div>
               <p className="mb-4 text-base font-medium">{question.prompt}</p>
               {question.passage && <div dangerouslySetInnerHTML={{ __html: question.passage }} className="mb-4 space-y-2 p-4 bg-muted rounded-md" />}
                {[...Array(blankCount)].map((_, index) => {
-                  const qNumMatch = question.sentences?.[index]?.match(/\((\d+)\)/);
-                  const qNum = qNumMatch ? qNumMatch[1] : (question.id.includes('36-40') ? 36+index : 19+index);
+                  const qNumMatch = question.passage?.match(/\((\d+)\)/g);
+                  const qNum = qNumMatch && qNumMatch[index] ? qNumMatch[index].replace(/\D/g, '') : index + 1;
 
                   return (
                     <FormField
-                      key={`${question.id}-sentence-${index}`}
+                      key={`${question.id}-blank-${index}`}
                       control={control}
                       name={`${question.id}.${index}`}
                       render={({ field }) => (
@@ -229,3 +229,5 @@ export function DemoTestArea({ testData, onSubmit }: DemoTestAreaProps) {
     </FormProvider>
   );
 }
+
+    

@@ -134,16 +134,7 @@ export const demoTest1Data: DemoTest = {
           id: 'q2-19-26',
           type: 'Fill-in-the-blanks',
           prompt: 'Questions 19-26: Complete the summary below. Choose NO MORE THAN TWO WORDS from the text for each answer.',
-          sentences: [
-            "Hugh O'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19) __________.",
-            "In 1922, he moved to Rome to continue his studies. After being (20) __________, he stayed on to complete his doctorates.",
-            "He was a very able diplomat and also a talented (21) __________.",
-            "He used his connections to help people when war broke out. In 1942, he started hiding Jews and other 'unwanted' people to protect them from the (22) __________ and German police.",
-            "He used his old college and official residence as (23) __________.",
-            "He also used monasteries and convents. In 1943, he started helping escaped (24) __________ and allied airmen.",
-            "He set up a network of (25) __________ to hide them.",
-            "He was known as the Scarlet Pimpernel of the (26) __________."
-          ],
+          passage: `<p>Hugh O'Flaherty was born in North Cork but grew up in Killarney. He studied at various colleges, including one in (19) __________.</p><p>In 1922, he moved to Rome to continue his studies. After being (20) __________, he stayed on to complete his doctorates.</p><p>He was a very able diplomat and also a talented (21) __________.</p><p>He used his connections to help people when war broke out. In 1942, he started hiding Jews and other 'unwanted' people to protect them from the (22) __________ and German police.</p><p>He used his old college and official residence as (23) __________.</p><p>He also used monasteries and convents. In 1943, he started helping escaped (24) __________ and allied airmen.</p><p>He set up a network of (25) __________ to hide them.</p><p>He was known as the Scarlet Pimpernel of the (26) __________.</p>`,
           answer: ['Limerick', 'ordained', 'golfer', 'Italian', 'hiding places', 'prisoners-of-war', 'apartments', 'Vatican'],
           rationale: 'Each blank is filled with words taken directly from the passage as instructed.'
         }
@@ -220,13 +211,13 @@ export const demoTest1Data: DemoTest = {
             id: 'q3-36-40',
             type: 'Fill-in-the-blanks',
             prompt: 'Questions 36-40: Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer.',
-            sentences: [
-              'The band of precipitation associated with the (36) of an extratropical cyclone is often extensive.',
-              'Warm moist air condenses to form (37) clouds during lake-effect snow.',
-              'For snow crystals to form, an (38) is sometimes needed.',
-              'Ice crystals appear white because of (39) of light.',
-              'Between -3 and -8 degrees Celsius, snowflakes form shapes like (40).'
-            ],
+            passage: `
+              <p class="mb-2">The band of precipitation associated with the (36) of an extratropical cyclone is often extensive.</p>
+              <p class="mb-2">Warm moist air condenses to form (37) clouds during lake-effect snow.</p>
+              <p class="mb-2">For snow crystals to form, an (38) is sometimes needed.</p>
+              <p class="mb-2">Ice crystals appear white because of (39) of light.</p>
+              <p class="mb-2">Between -3 and -8 degrees Celsius, snowflakes form shapes like (40).</p>
+            `,
             answer: ['warm front', 'vertically oriented', 'aerosol particle', 'diffuse reflection', 'needles or prisms'],
             rationale: 'Answers are taken directly from the passage as per the word limit.'
           }
@@ -234,3 +225,5 @@ export const demoTest1Data: DemoTest = {
     },
   ],
 };
+
+    
