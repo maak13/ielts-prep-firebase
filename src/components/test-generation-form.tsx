@@ -38,7 +38,7 @@ export const formSchema = z.object({
   difficulty: z.enum(['easy', 'medium', 'hard'], {
     required_error: 'You need to select a difficulty level.',
   }),
-  numberOfQuestions: z.coerce.number().min(1, 'Number of questions must be at least 1.').max(40, 'Number of questions cannot exceed 40.'),
+  numberOfQuestions: z.coerce.number().min(4, 'Number of questions must be at least 4.').max(10, 'Number of questions cannot exceed 10.'),
   timeLimit: z.coerce.number().min(1, 'Time limit must be at least 1 minute.'),
 }).refine(data => {
     if (data.sourceType === 'text') {
@@ -243,21 +243,21 @@ export function TestGenerationForm({ onGenerate }: TestGenerationFormProps) {
                         <Input
                           type="number"
                           {...field}
-                          min={1}
-                          max={40}
+                          min={4}
+                          max={10}
                           onChange={e => {
                             let value = parseInt(e.target.value, 10);
                             if (isNaN(value)) {
                                 field.onChange('');
                                 return;
                             }
-                            if (value > 40) value = 40;
-                            if (value < 1 && e.target.value !== '') value = 1;
+                            if (value > 10) value = 10;
+                            if (value < 4 && e.target.value !== '') value = 4;
                             field.onChange(value);
                           }}
                         />
                       </FormControl>
-                      <FormDescription>Min 1, Max 40.</FormDescription>
+                      <FormDescription>Min 4, Max 10.</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
