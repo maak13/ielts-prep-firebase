@@ -46,8 +46,7 @@ export default function DashboardPage() {
     setView('loading');
 
     const result = await generateTestFromSource(values);
-    setIsGenerating(false);
-
+    
     if (result.success && result.data) {
       setTestData({
           passage: result.data.passage,
@@ -64,6 +63,8 @@ export default function DashboardPage() {
       });
       setView('form');
     }
+    
+    setIsGenerating(false);
   };
 
   const onSubmitTest = useCallback(
