@@ -31,7 +31,7 @@ const questionTypes = [
 export const formSchema = z.object({
   sourceType: z.enum(['text', 'url', 'file']),
   sourceText: z.string().optional(),
-  sourceUrl: z.string().url({ message: "Please enter a valid URL." }).optional(),
+  sourceUrl: z.string().url({ message: "Please enter a valid URL." }).optional().or(z.literal('')),
   questionTypes: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: 'You have to select at least one question type.',
   }),
@@ -41,14 +41,19 @@ export const formSchema = z.object({
   numberOfQuestions: z.coerce.number().min(4, 'Number of questions must be at least 4.').max(10, 'Number of questions cannot exceed 10.'),
   timeLimit: z.coerce.number().min(1, 'Time limit must be at least 1 minute.'),
 }).refine(data => {
-    if (data.sourceType === 'text') return data.sourceText && data.sourceText.length > 100;
-    if (data.sourceType === 'url') return !!data.sourceUrl;
-    // For 'file', we don't have a value to check here, but the UI is disabled
-    if (data.sourceType === 'file') return true; 
+    if (data.sourceType === 'text') {
+      return data.sourceText && data.sourceText.length > 100;
+    }
+    if (data.sourceType === 'url') {
+      return data.sourceUrl && data.sourceUrl.trim() !== '';
+    }
+    if (data.sourceType === 'file') {
+      return true; // Disabled for now
+    }
     return false;
   }, {
     message: "Please provide content (at least 100 characters for text) or a valid URL.",
-    path: ['sourceText'],
+    path: ['sourceText'], // This message can appear under the main content area
   });
 
 type TestGenerationFormProps = {
@@ -61,12 +66,15 @@ export function TestGenerationForm({ onGenerate }: TestGenerationFormProps) {
     defaultValues: {
       sourceType: 'text',
       sourceText: '',
+      sourceUrl: '',
       questionTypes: ["True/False/Not Given"],
       difficulty: 'medium',
       numberOfQuestions: 5,
       timeLimit: 20,
     },
   });
+  
+  const sourceType = form.watch('sourceType');
 
   return (
     <Card className="shadow-lg border-2 border-transparent hover:border-primary/20 transition-all duration-300">
@@ -85,7 +93,9 @@ export function TestGenerationForm({ onGenerate }: TestGenerationFormProps) {
                   <FormLabel className="text-lg font-semibold">1. Add Content</FormLabel>
                   <Tabs
                     value={field.value}
-                    onValueChange={(value) => field.onChange(value as 'text' | 'url' | 'file')}
+                    onValueChange={(value) => {
+                      field.onChange(value as 'text' | 'url' | 'file');
+                    }}
                     className="w-full"
                   >
                     <TabsList className="grid w-full grid-cols-3">
@@ -129,7 +139,9 @@ export function TestGenerationForm({ onGenerate }: TestGenerationFormProps) {
                         </div>
                     </TabsContent>
                   </Tabs>
-                   <FormMessage />
+                  {form.formState.errors.sourceText && sourceType !== 'file' && (
+                    <p className="text-sm font-medium text-destructive">{form.formState.errors.sourceText.message}</p>
+                  )}
                 </FormItem>
               )}
             />
