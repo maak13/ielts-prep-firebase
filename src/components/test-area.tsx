@@ -21,11 +21,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-type TestAreaProps = {
-  testData: Test;
-  onSubmit: (answers: UserAnswers, timeTaken: number) => void;
-};
-
 function McqOptions({
   question,
   field,
@@ -48,6 +43,8 @@ function McqOptions({
         {options.map((option, optionIndex) => {
           const optionLetter = String.fromCharCode(65 + optionIndex);
           const optionId = `q${index}-${optionLetter}`;
+          // Clean the option text to remove any leading "A.", "B.", etc.
+          const cleanedOption = option.replace(/^[A-Z]\.\s*/, '');
           return (
             <FormItem key={optionId}>
               <Label
@@ -55,7 +52,7 @@ function McqOptions({
                 className="flex items-center space-x-3 p-4 rounded-md border border-input has-[:checked]:border-primary has-[:checked]:bg-primary/10 transition-colors cursor-pointer"
               >
                 <RadioGroupItem value={optionLetter} id={optionId} />
-                <span>{`${optionLetter}. ${option}`}</span>
+                <span>{`${optionLetter}. ${cleanedOption}`}</span>
               </Label>
             </FormItem>
           );
@@ -200,16 +197,18 @@ function QuestionRenderer({ question, index, control }: { question: Question, in
 
 export function TestArea({ testData, onSubmit }: TestAreaProps) {
   const form = useForm();
-  const [time, setTime] = useState(testData.timeLimit * 60);
+  const [time, setTime] = useState(0);
   const startTime = useRef(Date.now());
-  const areQuestionsLoading = testData.questions.length === 0;
+  const areQuestionsLoading = !testData || testData.questions.length === 0;
 
   useEffect(() => {
-    if (areQuestionsLoading) {
+    if (areQuestionsLoading || !testData.timeLimit) {
       return;
     }
-
+  
+    setTime(testData.timeLimit * 60);
     startTime.current = Date.now();
+  
     const timer = setInterval(() => {
       setTime((prevTime) => {
         if (prevTime <= 1) {
@@ -220,9 +219,9 @@ export function TestArea({ testData, onSubmit }: TestAreaProps) {
         return prevTime - 1;
       });
     }, 1000);
-
+  
     return () => clearInterval(timer);
-  }, [areQuestionsLoading]);
+  }, [areQuestionsLoading, testData.timeLimit]);
 
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
