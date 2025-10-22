@@ -211,16 +211,18 @@ export default function LandingPage() {
                 <div className="absolute top-0 right-4 -mt-4 bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold rounded-full">Most Popular</div>
                 <h3 className="text-2xl font-bold font-headline text-primary">3-month bundle</h3>
                 <p className="text-gray-500">Best value for dedicated prep</p>
-                <p className="text-5xl font-bold mt-4 text-gray-900">$25<span className="text-lg font-medium text-gray-400">/one-time</span></p>
                 <div className="relative mt-8 flex-grow">
-                    <ul className="space-y-4 text-gray-600 blur-sm select-none pointer-events-none">
-                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited tests (full review + rationales & citations)</li>
-                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited generations</li>
-                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited saved sets</li>
-                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Priority generation queue (higher compute priority)</li>
-                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Live IELTS-related session access (1 per month during the 3 months)</li>
-                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Monthly Q&A session (exclusive to bundle participants)</li>
-                    </ul>
+                     <div className="blur-sm select-none pointer-events-none">
+                        <p className="text-5xl font-bold mt-4 text-gray-900">$25<span className="text-lg font-medium text-gray-400">/one-time</span></p>
+                        <ul className="mt-8 space-y-4 text-gray-600">
+                          <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited tests (full review + rationales & citations)</li>
+                          <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited generations</li>
+                          <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited saved sets</li>
+                          <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Priority generation queue (higher compute priority)</li>
+                          <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Live IELTS-related session access (1 per month during the 3 months)</li>
+                          <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Monthly Q&A session (exclusive to bundle participants)</li>
+                        </ul>
+                    </div>
                     <div className="absolute inset-0 flex items-center justify-center">
                         <p className="text-xl font-bold text-gray-800 bg-white/70 px-4 py-2 rounded-md backdrop-blur-sm">Coming Soon...</p>
                     </div>
