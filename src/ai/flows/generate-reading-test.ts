@@ -50,7 +50,7 @@ export async function generateQuestionsOnly(input: GenerateReadingTestInput): Pr
 const mcqOutputShape = {
     instruction: "Choose the correct letter, A, B, C or D.",
     question: "The question itself, without options.",
-    options: ["Option A text", "Option B text", "Option C text", "Option D text"],
+    options: ["Option A text", "Option B text", "Option C text", "Option D text"], // IMPORTANT: Options should NOT include "A.", "B.", etc.
     answer: "A", // Single letter answer
     rationale: "Rationale for the answer.",
     citation: "Citation from the source text.",
