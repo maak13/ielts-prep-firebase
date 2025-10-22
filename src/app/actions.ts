@@ -1,47 +1,65 @@
 'use server';
 
-import { generateQuestionsOnly } from '@/ai/flows/generate-reading-test';
 import type { z } from 'zod';
+import type { GenerateReadingTestOutput } from '@/ai/flows/generate-reading-test';
+import { generateQuestionsOnly } from '@/ai/flows/generate-reading-test';
 import type { formSchema } from '@/components/test-generation-form';
 import { loadFromUrl } from '@/services/url-loader';
-import type { GenerateReadingTestOutput } from '@/ai/flows/generate-reading-test';
 
+export type GenerateTestResult = {
+  success: boolean;
+  data?: {
+    passage: string;
+    questions: GenerateReadingTestOutput['questions'];
+    timeLimit: number;
+  };
+  error?: string;
+};
 
-export async function handleGetPassage(values: z.infer<typeof formSchema>) {
+export async function generateTestFromSource(
+  values: z.infer<typeof formSchema>
+): Promise<GenerateTestResult> {
   try {
+    let passage = '';
+    // 1. Get the passage from either URL or text
     if (values.sourceType === 'url' && values.sourceUrl) {
-      const passage = await loadFromUrl(values.sourceUrl);
-      return { success: true, passage: passage };
+      passage = await loadFromUrl(values.sourceUrl);
+    } else if (values.sourceType === 'text' && values.sourceText) {
+      passage = values.sourceText;
     }
-    if (values.sourceType === 'text' && values.sourceText) {
-      return { success: true, passage: values.sourceText };
+
+    if (!passage) {
+      throw new Error('No content could be found from the provided source.');
     }
-    throw new Error('No content provided.');
+
+    // 2. Generate questions from the passage
+    const testData = await generateQuestionsOnly({
+      content: passage,
+      questionTypes: values.questionTypes as any,
+      difficulty: values.difficulty,
+      numberOfQuestions: values.numberOfQuestions,
+      timeLimit: values.timeLimit,
+    });
+
+    if (!testData || !testData.questions || testData.questions.length === 0) {
+      throw new Error(
+        'The AI failed to generate questions. The provided content may be too short or unsuitable.'
+      );
+    }
+
+    // 3. Return the complete test data
+    return {
+      success: true,
+      data: {
+        passage: passage,
+        questions: testData.questions,
+        timeLimit: values.timeLimit,
+      },
+    };
   } catch (error) {
-    console.error('Error getting passage:', error);
-    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+    console.error('Error generating test from source:', error);
+    const errorMessage =
+      error instanceof Error ? error.message : 'An unknown error occurred.';
     return { success: false, error: errorMessage };
   }
-}
-
-export async function handleGenerateQuestions(values: z.infer<typeof formSchema>, passage: string): Promise<{ success: boolean, data?: GenerateReadingTestOutput, error?: string }> {
-    try {
-        const testData = await generateQuestionsOnly({
-            content: passage,
-            questionTypes: values.questionTypes as any,
-            difficulty: values.difficulty,
-            numberOfQuestions: values.numberOfQuestions,
-            timeLimit: values.timeLimit,
-        });
-
-        if (!testData || !testData.questions || testData.questions.length === 0) {
-            throw new Error('The AI failed to generate questions. The provided content may be too short or unsuitable.');
-        }
-
-        return { success: true, data: testData };
-    } catch (error) {
-        console.error('Error generating questions:', error);
-        const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
-        return { success: false, error: errorMessage };
-    }
 }

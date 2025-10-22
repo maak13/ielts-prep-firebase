@@ -5,7 +5,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import type { Test, UserAnswers } from '@/lib/types';
-import { handleGetPassage, handleGenerateQuestions } from '@/app/actions';
+import { generateTestFromSource } from '@/app/actions';
 import { TestGenerationForm } from '@/components/test-generation-form';
 import { TestArea } from '@/components/test-area';
 import { TestResults } from '@/components/test-results';
@@ -21,7 +21,7 @@ export default function DashboardPage() {
   const [userAnswers, setUserAnswers] = useState<UserAnswers>({});
   const [score, setScore] = useState<number>(0);
   const [timeTaken, setTimeTaken] = useState<number>(0);
-  const [isLoadingPassage, setIsLoadingPassage] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const { toast } = useToast();
   const { user, isUserLoading } = useFirebase();
@@ -42,45 +42,27 @@ export default function DashboardPage() {
 
 
   const onGenerateTest = async (values: z.infer<typeof formSchema>) => {
-    setIsLoadingPassage(true);
+    setIsGenerating(true);
     setView('loading');
 
-    const passageResult = await handleGetPassage(values);
+    const result = await generateTestFromSource(values);
+    setIsGenerating(false);
 
-    if (passageResult.success && passageResult.passage) {
-      const initialTestData: Test = {
-        passage: passageResult.passage,
-        questions: [],
-        timeLimit: values.timeLimit,
-      };
-      setTestData(initialTestData);
+    if (result.success && result.data) {
+      setTestData({
+          passage: result.data.passage,
+          questions: result.data.questions,
+          timeLimit: result.data.timeLimit
+      });
       setUserAnswers({});
       setView('test');
-      setIsLoadingPassage(false);
-
-      // Now generate questions in the background
-      const questionsResult = await handleGenerateQuestions(values, passageResult.passage);
-      
-      if (questionsResult.success && questionsResult.data) {
-        setTestData(prevData => ({ ...prevData!, ...questionsResult.data }));
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'Error generating questions',
-          description: questionsResult.error || 'An unknown error occurred while generating questions.',
-        });
-        // Optional: switch back to form or show an error state in test area
-        setView('form');
-      }
-
     } else {
       toast({
         variant: 'destructive',
-        title: 'Error fetching content',
-        description: passageResult.error || 'An unknown error occurred. Please try again.',
+        title: 'Error generating test',
+        description: result.error || 'An unknown error occurred. Please try again.',
       });
       setView('form');
-      setIsLoadingPassage(false);
     }
   };
 
@@ -149,7 +131,7 @@ export default function DashboardPage() {
                 <div className="flex flex-col items-center justify-center text-center h-96">
                 <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
                 <p className="text-lg text-muted-foreground font-semibold">
-                    {isLoadingPassage ? 'Fetching and preparing your reading passage...' : 'Generating your test...'}
+                    {isGenerating ? 'Fetching content and generating your test...' : 'Calculating results...'}
                 </p>
                 <p className="text-sm text-muted-foreground">This may take a moment.</p>
                 </div>
