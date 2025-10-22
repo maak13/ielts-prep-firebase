@@ -198,11 +198,10 @@ export default function LandingPage() {
                 <h3 className="text-2xl font-bold font-headline text-gray-900">Free (forever)</h3>
                 <p className="text-5xl font-bold mt-4 text-gray-900">$0</p>
                 <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 full demo test (12–14 Q, 20 min) — full UI but only “Correct / Wrong” shown</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 free generations per calendar month (one generation = one /generate call)</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 full demo test</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 free generations per calendar month</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Can preview generated questions but cannot save sets</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Cannot see rationales or citation spans</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 saved set disabled (no save)</li>
                 </ul>
                 <Button variant="outline" className="mt-8 w-full" asChild><Link href="/login">Start Free</Link></Button>
               </Card>
