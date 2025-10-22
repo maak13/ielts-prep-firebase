@@ -198,10 +198,11 @@ export default function LandingPage() {
                 <h3 className="text-2xl font-bold font-headline text-gray-900">Free (forever)</h3>
                 <p className="text-5xl font-bold mt-4 text-gray-900">$0</p>
                 <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 full demo test (Correct/Wrong only)</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 free generations per month</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Preview questions, no saving sets</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>No rationale or citation spans</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 full demo test (12–14 Q, 20 min) — full UI but only “Correct / Wrong” shown</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 free generations per calendar month (one generation = one /generate call)</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Can preview generated questions but cannot save sets</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Cannot see rationales or citation spans</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 saved set disabled (no save)</li>
                 </ul>
                 <Button variant="outline" className="mt-8 w-full" asChild><Link href="/login">Start Free</Link></Button>
               </Card>
@@ -211,15 +212,20 @@ export default function LandingPage() {
                 <h3 className="text-2xl font-bold font-headline text-primary">3-month bundle</h3>
                 <p className="text-gray-500">Best value for dedicated prep</p>
                 <p className="text-5xl font-bold mt-4 text-gray-900">$25<span className="text-lg font-medium text-gray-400">/one-time</span></p>
-                <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited demo tests with full review</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited generations</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited saved sets</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Priority generation queue</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 Live IELTS-related session access per month</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Exclusive monthly Q&A session</li>
-                </ul>
-                <Button className="mt-8 w-full" asChild><Link href="/login">Get Bundle</Link></Button>
+                <div className="relative mt-8 flex-grow">
+                    <ul className="space-y-4 text-gray-600 blur-sm select-none pointer-events-none">
+                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited tests (full review + rationales & citations)</li>
+                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited generations</li>
+                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited saved sets</li>
+                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Priority generation queue (higher compute priority)</li>
+                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Live IELTS-related session access (1 per month during the 3 months)</li>
+                      <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Monthly Q&A session (exclusive to bundle participants)</li>
+                    </ul>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                        <p className="text-xl font-bold text-gray-800 bg-white/70 px-4 py-2 rounded-md backdrop-blur-sm">Coming Soon...</p>
+                    </div>
+                </div>
+                <Button className="mt-8 w-full" disabled><Link href="/login">Get Bundle</Link></Button>
               </Card>
 
               <Card className="p-8 text-left flex flex-col h-full">
@@ -227,11 +233,11 @@ export default function LandingPage() {
                 <p className="text-gray-500">Flexible monthly access</p>
                 <p className="text-5xl font-bold mt-4 text-gray-900">$10<span className="text-lg font-medium text-gray-400">/month</span></p>
                 <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 full demo tests with full review</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 full demo tests (each shows full review with rationales + citation spans)</li>
                   <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>30 generations per month</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Save generated tests</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>See rationales and citation spans</li>
-                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Access to PDF exports</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Save generated tests (unlimited saved sets within allowance)</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>See rationales and citation spans for every question</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Access to exports (PDF) and priority queue (soft priority)</li>
                 </ul>
                 <Button variant="outline" className="mt-8 w-full" asChild><Link href="/login">Start Monthly</Link></Button>
               </Card>
