@@ -103,7 +103,7 @@ const outputFormat = JSON.stringify(
 
 const generateQuestionsOnlyPrompt = ai.definePrompt({
   name: 'generateQuestionsOnlyPrompt',
-  input: {schema: GenerateReadingTestInputSchema},
+  input: {schema: z.intersection(GenerateReadingTestInputSchema, z.object({outputFormat: z.string()}))},
   output: {schema: GenerateReadingTestOutputSchema},
   prompt: `You are an expert IELTS test generator. Your job is to generate a reading practice test based on the provided content.
 
