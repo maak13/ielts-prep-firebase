@@ -153,7 +153,7 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-3 gap-8 mt-12 text-left">
               <Card className="bg-white p-6">
                 <div className="flex items-center gap-4 mb-4">
-                  <Image src="https://picsum.photos/seed/ethan/48/48" alt="Ethan Bennett" width={48} height={48} className="rounded-full" data-ai-hint="person face"/>
+                  <Image src="https://storage.googleapis.com/studio-images-prod/projects/fa1ff292-05f3-488f-a182-1c25180f681a/generations/4a953e36-7c05-4c07-b24e-b5f76b05e0c5" alt="Headshot of a satisfied user" width={48} height={48} className="rounded-full" data-ai-hint="person face"/>
                   <div>
                     <p className="font-semibold text-gray-900">Ethan Bennett</p>
                     <p className="text-sm text-gray-500">Tutor</p>
