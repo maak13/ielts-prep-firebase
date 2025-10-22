@@ -35,6 +35,35 @@ export default function DashboardPage() {
   const onGenerateTest = async (values: z.infer<typeof formSchema>) => {
     setIsGenerating(true);
     setView('loading');
+  
+    // Immediately prepare a partial test object to make the UI responsive
+    let passage = '';
+    try {
+      if (values.sourceType === 'url' && values.sourceUrl) {
+        passage = await loadFromUrl(values.sourceUrl);
+      } else if (values.sourceType === 'text' && values.sourceText) {
+        passage = values.sourceText;
+      }
+      if (!passage) throw new Error('No content from source.');
+  
+      // Show TestArea with passage but questions will be loading
+      setTestData({
+        passage,
+        questions: [], // Questions are initially empty
+        timeLimit: values.timeLimit,
+      });
+      setView('test');
+      
+    } catch(e) {
+        toast({
+            variant: 'destructive',
+            title: 'Error fetching content',
+            description: 'Could not fetch content from the provided source.',
+        });
+        setView('form');
+        setIsGenerating(false);
+        return;
+    }
 
     const result = await generateTestFromSource(values);
     
@@ -45,7 +74,7 @@ export default function DashboardPage() {
           timeLimit: result.data.timeLimit
       });
       setUserAnswers({});
-      setView('test');
+      // View is already 'test', so we just update the questions
     } else {
       toast({
         variant: 'destructive',
@@ -73,18 +102,20 @@ export default function DashboardPage() {
             // Handle matching and fill-in-the-blanks which return object of answers
             if (typeof userAnswer === 'object' && userAnswer !== null) {
                 const correctAnswersNormalized = correctAnswer.map(a => a.trim().toLowerCase());
-                const userAnswersArray = Object.values(userAnswer).map(u => u.trim().toLowerCase());
+                const userAnswersArray = Object.values(userAnswer).map(u => String(u).trim().toLowerCase());
                 
-                // For matching, order doesn't matter as much as the pairs.
-                // But for simplicity here, we assume order from the form matches the answer key.
-                if (JSON.stringify(correctAnswersNormalized) === JSON.stringify(userAnswersArray)) {
-                    correctAnswers++;
-                } else if (q.questionType === 'Matching tables') {
-                    // Check if all answers are correct even if one sub-question is wrong
-                    if(userAnswersArray.every((val, idx) => val === correctAnswersNormalized[idx])) {
-                        correctAnswers++;
+                let questionCorrect = true;
+                if(userAnswersArray.length !== correctAnswersNormalized.length) {
+                    questionCorrect = false;
+                } else {
+                    for(let i = 0; i < correctAnswersNormalized.length; i++) {
+                        if(correctAnswersNormalized[i] !== userAnswersArray[i]) {
+                            questionCorrect = false;
+                            break;
+                        }
                     }
                 }
+                if(questionCorrect) correctAnswers++;
             }
         } else if (
           typeof correctAnswer === 'string' &&
