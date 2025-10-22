@@ -10,7 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { loadFromUrl } from '@/services/url-loader';
 
 const QuestionTypeSchema = z.enum([
   'True/False/Not Given',
@@ -32,7 +31,6 @@ const ReadingTestQuestionSchema = z.object({
   instruction: z.string().describe('The instruction for the question. e.g., "Complete the sentences below."'),
   question: z.string().describe('The question text. For MCQs, this should be ONLY the question itself. For Matching, it should be the list of items to match. For Fill-in-the-blanks, it could be a block of text with placeholders like (1) _____ .'),
   options: z.array(z.string()).optional().describe('For MCQs, this is an array of the option texts, e.g., ["Paris", "London", "Berlin"]. For Matching, it can be the options to match against.'),
-  sentences: z.array(z.string()).optional().describe('For Fill-in-the-blanks, this is an array of sentences or phrases to complete.'),
   answer: z.union([z.string(), z.array(z.string())]).describe('The answer(s) to the question. For MCQs, a single letter. For Matching or Fill-in-the-blanks, an array of answers in order.'),
   rationale: z.string().describe('The rationale for the answer, citing the source text.'),
   citation: z.string().describe('The citation from the source text where the answer can be found.'),
@@ -72,7 +70,6 @@ const matchingOutputShape = {
 const fillInTheBlanksOutputShape = {
     instruction: "Complete the sentences below. Write NO MORE THAN TWO WORDS for each answer.",
     question: "This is an example sentence with a (1) _____. Here is another sentence with a (2) _____.",
-    sentences: ["Sentence with a (1) _____", "Sentence with a (2) _____"], // Optional: can be used to render individual inputs
     answer: ["blank", "placeholder"], // Array of answers for each blank
     rationale: "Rationale for all blanks.",
     citation: "Citation from the source text.",

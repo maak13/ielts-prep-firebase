@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useCallback } from 'react';
@@ -62,18 +61,27 @@ export default function DashboardPage() {
       if (!testData || testData.questions.length === 0) return;
 
       setView('loading');
-      setIsGenerating(false); // Make sure loading text is 'Calculating results...'
-
+      
       let correctAnswers = 0;
       testData.questions.forEach((q, index) => {
         const correctAnswer = q.answer;
         const userAnswer = answers[index];
 
         if (Array.isArray(correctAnswer)) {
+            // Handle matching and fill-in-the-blanks which return object of answers
             if (typeof userAnswer === 'object' && userAnswer !== null) {
+                const correctAnswersNormalized = correctAnswer.map(a => a.trim().toLowerCase());
                 const userAnswersArray = Object.values(userAnswer).map(u => u.trim().toLowerCase());
-                if(correctAnswer.every((ans, i) => ans.trim().toLowerCase() === userAnswersArray[i])) {
+                
+                // For matching, order doesn't matter as much as the pairs.
+                // But for simplicity here, we assume order from the form matches the answer key.
+                if (JSON.stringify(correctAnswersNormalized) === JSON.stringify(userAnswersArray)) {
                     correctAnswers++;
+                } else if (q.questionType === 'Matching tables') {
+                    // Check if all answers are correct even if one sub-question is wrong
+                    if(userAnswersArray.every((val, idx) => val === correctAnswersNormalized[idx])) {
+                        correctAnswers++;
+                    }
                 }
             }
         } else if (
@@ -92,7 +100,9 @@ export default function DashboardPage() {
       setScore(finalScore);
       setTimeTaken(time);
 
-      setTimeout(() => setView('results'), 500); // Simulate processing
+      setTimeout(() => {
+        setView('results');
+      }, 500); // Simulate processing
     },
     [testData, setView]
   );
@@ -152,7 +162,7 @@ export default function DashboardPage() {
           {renderContent()}
         </div>
       </main>
-      {view !== 'test' && (
+      {view !== 'test' && view !== 'loading' && (
         <footer className="py-4 text-center text-sm text-muted-foreground">
             <p>&copy; {new Date().getFullYear()} IELTSPrepAI. All rights reserved.</p>
         </footer>
