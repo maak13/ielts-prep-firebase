@@ -193,49 +193,47 @@ export default function LandingPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl md:text-4xl font-bold font-headline text-gray-900">Simple, Transparent Pricing</h2>
             <p className="mt-4 max-w-2xl mx-auto text-gray-600">Choose the plan that fits your preparation needs.</p>
-            <div className="grid lg:grid-cols-3 gap-8 mt-12 max-w-4xl mx-auto">
-              <Card className="p-8 text-left flex flex-col">
-                <h3 className="text-2xl font-bold font-headline text-gray-900">Free</h3>
-                <p className="text-gray-500">Perfect for getting started</p>
+            <div className="grid lg:grid-cols-3 gap-8 mt-12 max-w-5xl mx-auto items-start">
+              <Card className="p-8 text-left flex flex-col h-full">
+                <h3 className="text-2xl font-bold font-headline text-gray-900">Free (forever)</h3>
                 <p className="text-5xl font-bold mt-4 text-gray-900">$0</p>
                 <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>2 practice tests per month</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>All question types</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Basic analytics</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Up to 500 words per document</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 full demo test (Correct/Wrong only)</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 free generations per month</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Preview questions, no saving sets</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>No rationale or citation spans</li>
                 </ul>
                 <Button variant="outline" className="mt-8 w-full" asChild><Link href="/login">Start Free</Link></Button>
               </Card>
-              
-              <Card className="border-2 border-primary p-8 text-left relative flex flex-col shadow-2xl shadow-primary/20">
+
+              <Card className="border-2 border-primary p-8 text-left relative flex flex-col shadow-2xl shadow-primary/20 h-full">
                 <div className="absolute top-0 right-4 -mt-4 bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold rounded-full">Most Popular</div>
-                <h3 className="text-2xl font-bold font-headline text-primary">Pro</h3>
-                <p className="text-gray-500">For serious IELTS preparation</p>
-                <p className="text-5xl font-bold mt-4 text-gray-900">$13<span className="text-lg font-medium text-gray-400">/month</span></p>
+                <h3 className="text-2xl font-bold font-headline text-primary">3-month bundle</h3>
+                <p className="text-gray-500">Best value for dedicated prep</p>
+                <p className="text-5xl font-bold mt-4 text-gray-900">$25<span className="text-lg font-medium text-gray-400">/one-time</span></p>
                 <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Unlimited practice tests</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>All question types</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Advanced analytics & insights</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Up to 5,000 words per document</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Band score estimation</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Progress tracking</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited demo tests with full review</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited generations</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited saved sets</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Priority generation queue</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>1 Live IELTS-related session access per month</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Exclusive monthly Q&A session</li>
                 </ul>
-                <Button className="mt-8 w-full" asChild><Link href="/login">Start Pro</Link></Button>
+                <Button className="mt-8 w-full" asChild><Link href="/login">Get Bundle</Link></Button>
               </Card>
 
-              <Card className="p-8 text-left flex flex-col">
-                <h3 className="text-2xl font-bold font-headline text-gray-900">Team</h3>
-                <p className="text-gray-500">For teachers and institutions</p>
-                <p className="text-5xl font-bold mt-4 text-gray-900">$39<span className="text-lg font-medium text-gray-400">/month</span></p>
+              <Card className="p-8 text-left flex flex-col h-full">
+                <h3 className="text-2xl font-bold font-headline text-gray-900">Monthly</h3>
+                <p className="text-gray-500">Flexible monthly access</p>
+                <p className="text-5xl font-bold mt-4 text-gray-900">$10<span className="text-lg font-medium text-gray-400">/month</span></p>
                 <ul className="mt-8 space-y-4 text-gray-600 flex-grow">
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Everything in Pro</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>5 student accounts</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Student progress dashboard</li>
-                  <li className="flex items-center gap-2"><Check className="text-green-500"/>Unlimited document size</li>
-                   <li className="flex items-center gap-2"><Check className="text-green-500"/>Priority support</li>
-                   <li className="flex items-center gap-2"><Check className="text-green-500"/>Custom practice sets</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>5 full demo tests with full review</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>30 generations per month</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Save generated tests</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>See rationales and citation spans</li>
+                  <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Access to PDF exports</li>
                 </ul>
-                <Button variant="outline" className="mt-8 w-full">Contact Sales</Button>
+                <Button variant="outline" className="mt-8 w-full" asChild><Link href="/login">Start Monthly</Link></Button>
               </Card>
             </div>
           </div>
