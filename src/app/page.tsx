@@ -213,7 +213,7 @@ export default function LandingPage() {
                 <p className="text-gray-500">Best value for dedicated prep</p>
                 <div className="relative mt-8 flex-grow">
                      <div className="blur-sm select-none pointer-events-none">
-                        <p className="text-5xl font-bold mt-4 text-gray-900">$25<span className="text-lg font-medium text-gray-400">/one-time</span></p>
+                        <p className="text-5xl font-bold mt-4 text-gray-900">$$<span className="text-lg font-medium text-gray-400">/one-time</span></p>
                         <ul className="mt-8 space-y-4 text-gray-600">
                           <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited tests (full review + rationales & citations)</li>
                           <li className="flex items-start gap-2"><Check className="text-green-500 mt-1 flex-shrink-0"/>Unlimited generations</li>
