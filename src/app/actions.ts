@@ -5,6 +5,9 @@ import type { GenerateReadingTestOutput } from '@/ai/flows/generate-reading-test
 import { generateQuestionsOnly } from '@/ai/flows/generate-reading-test';
 import type { formSchema } from '@/components/test-generation-form';
 import { loadFromUrl } from '@/services/url-loader';
+import { getFirestore, doc, runTransaction } from 'firebase/firestore';
+import { getAuth } from 'firebase/auth';
+import { initializeFirebase } from '@/firebase/server';
 
 export type GenerateTestResult = {
   success: boolean;
@@ -20,6 +23,44 @@ export async function generateTestFromSource(
   values: z.infer<typeof formSchema>
 ): Promise<GenerateTestResult> {
   try {
+    const { firestore, auth } = initializeFirebase();
+    const currentUser = auth.currentUser;
+
+    if (!currentUser) {
+      throw new Error('You must be logged in to generate a test.');
+    }
+
+    // --- Transaction to check credits and generate test ---
+    const userRef = doc(firestore, 'users', currentUser.uid);
+
+    await runTransaction(firestore, async (transaction) => {
+      const userDoc = await transaction.get(userRef);
+      if (!userDoc.exists()) {
+        throw new Error("User profile not found. Please sign out and sign in again.");
+      }
+
+      const userData = userDoc.data();
+      let { testCredits, creditsResetDate } = userData;
+
+      // Check if credits need to be reset
+      if (creditsResetDate.toDate() < new Date()) {
+        const newResetDate = new Date();
+        newResetDate.setMonth(newResetDate.getMonth() + 1);
+        testCredits = userData.subscriptionPlan === 'pro' ? 30 : 2;
+        transaction.update(userRef, {
+          testCredits: testCredits,
+          creditsResetDate: newResetDate
+        });
+      }
+
+      if (testCredits <= 0) {
+        throw new Error("You have no more test generation credits this month.");
+      }
+
+      // Decrement credits
+      transaction.update(userRef, { testCredits: testCredits - 1 });
+    });
+
     let passage = '';
     // 1. Get the passage from either URL or text
     if (values.sourceType === 'url' && values.sourceUrl) {

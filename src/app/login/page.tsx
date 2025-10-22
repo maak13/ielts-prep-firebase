@@ -3,8 +3,9 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import { useAuth, useFirebase } from '@/firebase';
+import { GoogleAuthProvider, signInWithPopup, getAdditionalUserInfo } from 'firebase/auth';
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { useAuth, useFirebase, useFirestore } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { IeltsPrepAiLogo } from '@/components/icons';
@@ -13,6 +14,7 @@ import { Separator } from '@/components/ui/separator';
 
 export default function LoginPage() {
   const auth = useAuth();
+  const firestore = useFirestore();
   const { user, isUserLoading } = useFirebase();
   const router = useRouter();
 
@@ -23,10 +25,28 @@ export default function LoginPage() {
   }, [user, isUserLoading, router]);
 
   const handleGoogleSignIn = async () => {
-    if (auth) {
+    if (auth && firestore) {
       const provider = new GoogleAuthProvider();
       try {
-        await signInWithPopup(auth, provider);
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+        const additionalInfo = getAdditionalUserInfo(result);
+
+        if (additionalInfo?.isNewUser) {
+          // Create a new user document in Firestore
+          const userRef = doc(firestore, 'users', user.uid);
+          const creditsResetDate = new Date();
+          creditsResetDate.setMonth(creditsResetDate.getMonth() + 1);
+
+          await setDoc(userRef, {
+            id: user.uid,
+            email: user.email,
+            creationDate: serverTimestamp(),
+            subscriptionPlan: 'free',
+            testCredits: 2, // Free plan starts with 2 credits
+            creditsResetDate: creditsResetDate,
+          });
+        }
         // The useEffect will handle the redirect
       } catch (error) {
         console.error('Error during sign-in:', error);
