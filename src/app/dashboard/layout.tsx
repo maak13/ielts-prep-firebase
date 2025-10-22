@@ -18,13 +18,15 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
-import { DashboardProvider, useDashboard } from './dashboard-context';
 
-function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const auth = useAuth();
   const router = useRouter();
-  const { view } = useDashboard();
 
   const handleSignOut = async () => {
     if (auth) {
@@ -32,12 +34,6 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
       router.push('/');
     }
   };
-
-  const isTestView = view === 'test' || view === 'results' || view === 'loading';
-
-  if (isTestView) {
-    return <main className="flex-1">{children}</main>;
-  }
 
   return (
     <SidebarProvider>
@@ -129,17 +125,5 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
-  );
-}
-
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <DashboardProvider>
-      <DashboardLayoutContent>{children}</DashboardLayoutContent>
-    </DashboardProvider>
   );
 }

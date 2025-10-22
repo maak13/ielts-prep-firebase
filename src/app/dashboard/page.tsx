@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback } from 'react';
@@ -12,10 +13,11 @@ import { Loader2 } from 'lucide-react';
 import type { z } from 'zod';
 import type { formSchema } from '@/components/test-generation-form';
 import { useFirebase } from '@/firebase';
-import { useDashboard } from './dashboard-context';
+
+type ViewType = 'form' | 'loading' | 'test' | 'results';
 
 export default function DashboardPage() {
-  const { view, setView } = useDashboard();
+  const [view, setView] = useState<ViewType>('form');
   const [testData, setTestData] = useState<Test | null>(null);
   const [userAnswers, setUserAnswers] = useState<UserAnswers>({});
   const [score, setScore] = useState<number>(0);
@@ -104,7 +106,7 @@ export default function DashboardPage() {
         setView('results');
       }, 500); // Simulate processing
     },
-    [testData, setView]
+    [testData]
   );
   
   const onStartNewTest = () => {
@@ -156,17 +158,15 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className={`flex flex-col min-h-screen ${view === 'test' ? 'bg-background' : 'bg-secondary'}`}>
-      <main className={`flex-grow container mx-auto px-4 ${view === 'test' ? 'py-4 md:py-8' : 'py-8 md:py-12'}`}>
+    <div className="flex flex-col min-h-screen bg-secondary">
+      <main className="flex-grow container mx-auto px-4 py-8 md:py-12">
         <div className="max-w-7xl mx-auto">
           {renderContent()}
         </div>
       </main>
-      {view !== 'test' && view !== 'loading' && (
-        <footer className="py-4 text-center text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} IELTSPrepAI. All rights reserved.</p>
-        </footer>
-      )}
+      <footer className="py-4 text-center text-sm text-muted-foreground">
+        <p>&copy; {new Date().getFullYear()} IELTSPrepAI. All rights reserved.</p>
+      </footer>
     </div>
   );
 }
